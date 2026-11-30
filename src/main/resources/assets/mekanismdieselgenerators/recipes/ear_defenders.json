@@ -1,0 +1,30 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "III",
+  "W W",
+  "Y Y"
+ ],
+ "key": {
+  "I": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotIron"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "W": {
+   "type": "forge:ore_dict",
+   "ore": "wool"
+  },
+  "Y": {
+   "item": "minecraft:dye",
+   "data": 11
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:ear_defenders"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "CBC",
+  "BBB",
+  "CBC"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:iron_bars"
+  },
+  "C": {
+   "item": "mekanismdieselgenerators:cooling_tower_casing"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:cooling_tower_louver",
+  "count": 4
+ }
+}

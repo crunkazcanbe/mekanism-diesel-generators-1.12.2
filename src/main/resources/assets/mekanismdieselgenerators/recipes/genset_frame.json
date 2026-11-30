@@ -1,0 +1,27 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "SPS",
+  "P P",
+  "SPS"
+ ],
+ "key": {
+  "P": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotIron"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:genset_frame",
+  "count": 4
+ }
+}

@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/marine6/m_cyl","particle":"mekanismdieselgenerators:block/marine6/m_cyl"},"elements":[{"name":"jacket_5_a","from":[0,0.0,0],"to":[3.0,16,6.0],"faces":{"south":{"uv":[11.75,4.39062,11.79688,4.64062],"texture":"#0"},"east":{"uv":[4.89062,5.17188,4.98438,5.42188],"texture":"#0"}}}]}

@@ -1,0 +1,29 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " C ",
+  "BXB",
+  " C "
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:bucket"
+  },
+  "C": {
+   "item": "mekanismdieselgenerators:cooling_tower_casing"
+  },
+  "X": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitBasic"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ]
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:cooling_tower_valve",
+  "count": 2
+ }
+}

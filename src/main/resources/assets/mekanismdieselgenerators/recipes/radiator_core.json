@@ -1,0 +1,33 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "CCC",
+  "BFB",
+  "CUC"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:iron_bars"
+  },
+  "C": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotCopper"
+   },
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotCopper"
+   }
+  ],
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "U": {
+   "item": "mekanismdieselgenerators:water_pump"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:radiator_core",
+  "count": 2
+ }
+}

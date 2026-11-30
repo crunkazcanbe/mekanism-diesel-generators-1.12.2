@@ -1,0 +1,20 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "SPS",
+  "PSP",
+  "SPS"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "S": {
+   "item": "minecraft:reeds"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:cooling_tower_fill",
+  "count": 8
+ }
+}

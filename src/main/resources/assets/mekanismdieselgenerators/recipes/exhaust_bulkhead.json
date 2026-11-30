@@ -1,0 +1,25 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PSP",
+  "SXS",
+  "PSP"
+ ],
+ "key": {
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "S": {
+   "item": "minecraft:stone",
+   "data": 0
+  },
+  "X": {
+   "item": "mekanismdieselgenerators:exhaust_pipe"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:exhaust_bulkhead",
+  "count": 2
+ }
+}

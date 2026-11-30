@@ -1,0 +1,31 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " I ",
+  "ISI",
+  " I "
+ ],
+ "key": {
+  "I": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotIron"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "S": [
+   {
+    "item": "mekanism:biofuel"
+   },
+   {
+    "item": "minecraft:wheat_seeds"
+   }
+  ]
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:engine_oil",
+  "count": 2
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "GXG",
+  "CCC"
+ ],
+ "key": {
+  "C": {
+   "item": "mekanismdieselgenerators:cooling_tower_casing"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "X": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitAdvanced"
+   },
+   {
+    "item": "minecraft:comparator"
+   }
+  ]
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:cooling_tower_controller"
+ }
+}

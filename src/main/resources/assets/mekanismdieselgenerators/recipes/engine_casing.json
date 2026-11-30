@@ -1,0 +1,24 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PPP",
+  "PFP",
+  "PUP"
+ ],
+ "key": {
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "U": {
+   "item": "mekanismdieselgenerators:fuel_pump"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:engine_casing",
+  "count": 2
+ }
+}

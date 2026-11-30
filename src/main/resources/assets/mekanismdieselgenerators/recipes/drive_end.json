@@ -1,0 +1,29 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PIP",
+  "IFI",
+  "PIP"
+ ],
+ "key": {
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "I": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotIron"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:drive_end"
+ }
+}

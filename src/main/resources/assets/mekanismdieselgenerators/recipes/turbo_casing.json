@@ -1,0 +1,34 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PEP",
+  "SFS",
+  "PEP"
+ ],
+ "key": {
+  "E": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitElite"
+   },
+   {
+    "item": "minecraft:observer"
+   }
+  ],
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:turbo_casing",
+  "count": 2
+ }
+}

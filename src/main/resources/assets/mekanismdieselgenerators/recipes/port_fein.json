@@ -1,0 +1,38 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "WRW",
+  "CFC",
+  "WRW"
+ ],
+ "key": {
+  "C": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitBasic"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ],
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "W": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotCopper"
+   },
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotCopper"
+   }
+  ]
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:port_fein"
+ }
+}

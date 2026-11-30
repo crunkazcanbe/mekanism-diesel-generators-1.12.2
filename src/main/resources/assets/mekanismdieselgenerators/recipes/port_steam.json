@@ -1,0 +1,31 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " U ",
+  "CFC",
+  " K "
+ ],
+ "key": {
+  "C": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitAdvanced"
+   },
+   {
+    "item": "minecraft:comparator"
+   }
+  ],
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "K": {
+   "item": "minecraft:cauldron"
+  },
+  "U": {
+   "item": "mekanismdieselgenerators:water_pump"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:port_steam"
+ }
+}

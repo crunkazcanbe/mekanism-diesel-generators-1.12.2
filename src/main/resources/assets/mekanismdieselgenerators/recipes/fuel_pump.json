@@ -1,0 +1,32 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PBP",
+  "XCX",
+  "PPP"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:bucket"
+  },
+  "C": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitBasic"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ],
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "X": {
+   "item": "mekanismdieselgenerators:engine_piston"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:fuel_pump"
+ }
+}

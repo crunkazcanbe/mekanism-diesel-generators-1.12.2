@@ -1,0 +1,31 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " B ",
+  "CFC",
+  " M "
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:bucket"
+  },
+  "C": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitBasic"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ],
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "M": {
+   "item": "minecraft:magma"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:port_hot"
+ }
+}

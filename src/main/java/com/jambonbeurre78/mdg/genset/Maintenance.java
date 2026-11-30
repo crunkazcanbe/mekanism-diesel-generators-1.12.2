@@ -1,0 +1,123 @@
+package com.jambonbeurre78.mdg.genset;
+
+import com.jambonbeurre78.mdg.Config;
+import com.jambonbeurre78.mdg.registry.ModItems;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraftforge.fluids.FluidStack;
+
+import javax.annotation.Nullable;
+import java.util.Locale;
+import java.util.Random;
+import java.util.function.Supplier;
+
+/**
+ * Oil and wear: the sump drains while running, a dry or overheated engine wears, and at full wear a part breaks
+ * (piston / connecting rod, water pump when it overheated, fuel pump for turbines) until it is replaced by hand.
+ * Modified for the 1.12.2 port; based on Mekanism Diesel Generators by JambonBeurre78 (Apache-2.0).
+ */
+public final class Maintenance {
+    public static final double LOW_OIL = 0.1, WARN_OIL = 0.2, CAN = 0.25;
+    private static final double WEAR_TICKS = 600;
+    private final MachineType type;
+    private double oil = 1, wear;
+    @Nullable
+    private Part broken;
+
+    public Maintenance(MachineType type) { this.type = type; }
+
+    public double oil() { return oil; }
+
+    public double wear() { return wear; }
+
+    @Nullable
+    public Part broken() { return broken; }
+
+    public int sumpMb() { return 1000 * (int) Math.max(1L, Math.round(type.defaultFe / 16384.0)); }
+
+    @Nullable
+    public Part tick(double load, double temperature, Random rng) {
+        if (!Config.BREAKDOWNS || broken != null) return null;
+        oil = Math.max(0, oil - (0.25 + 0.75 * load) / (Config.OIL_MINUTES * 1200));
+        double starve = oil < LOW_OIL ? (LOW_OIL - oil) / LOW_OIL : 0;
+        double heat = !type.isTurbine() && temperature > 100 ? (temperature - 100) / 10 : 0;
+        double stress = starve + heat;
+        if (stress <= 0) {
+            wear = Math.max(0, wear - 1 / 6000.0);
+            return null;
+        }
+        wear += stress / WEAR_TICKS;
+        if (wear < 1) return null;
+        wear = 0;
+        if (type.isTurbine()) broken = Part.FUEL_PUMP;
+        else if (heat > starve) broken = Part.WATER_PUMP;
+        else broken = rng.nextBoolean() ? Part.PISTON : Part.ROD;
+        return broken;
+    }
+
+    public boolean service(ItemStack stack) {
+        if (broken != null && stack.getItem() == broken.item()) {
+            broken = null;
+            wear = 0;
+            return true;
+        }
+        if (stack.getItem() == ModItems.ENGINE_OIL && oil < 1 - CAN / 2) {
+            oil = Math.min(1, oil + CAN);
+            return true;
+        }
+        return false;
+    }
+
+    public boolean accepts(ItemStack stack) {
+        return broken != null && stack.getItem() == broken.item() || stack.getItem() == ModItems.ENGINE_OIL;
+    }
+
+    public static boolean isLubricant(@Nullable FluidStack s) {
+        return s != null && s.amount > 0 && Config.listed(Config.OIL_FLUIDS, s.getFluid().getName());
+    }
+
+    public int fillOil(FluidStack s, boolean execute) {
+        if (!isLubricant(s)) return 0;
+        int room = (int) Math.floor((1 - oil) * sumpMb());
+        int take = Math.min(room, s.amount);
+        if (execute && take > 0) oil = Math.min(1, oil + (double) take / sumpMb());
+        return take;
+    }
+
+    public void set(double oil, double wear, @Nullable Part broken) {
+        this.oil = oil;
+        this.wear = wear;
+        this.broken = broken;
+    }
+
+    public void save(NBTTagCompound tag) {
+        tag.setDouble("oil", oil);
+        tag.setDouble("wear", wear);
+        if (broken != null) tag.setString("broken", broken.name());
+    }
+
+    public void load(NBTTagCompound tag) {
+        oil = tag.hasKey("oil") ? tag.getDouble("oil") : 1;
+        wear = tag.getDouble("wear");
+        broken = null;
+        if (tag.hasKey("broken")) {
+            try {
+                broken = Part.valueOf(tag.getString("broken"));
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+    }
+
+    public enum Part {
+        PISTON(() -> ModItems.ENGINE_PISTON), ROD(() -> ModItems.CONNECTING_ROD), FUEL_PUMP(() -> ModItems.FUEL_PUMP), WATER_PUMP(() -> ModItems.WATER_PUMP);
+
+        private final Supplier<Item> item;
+
+        Part(Supplier<Item> item) { this.item = item; }
+
+        public Item item() { return item.get(); }
+
+        public String key() { return name().toLowerCase(Locale.ROOT); }
+    }
+}

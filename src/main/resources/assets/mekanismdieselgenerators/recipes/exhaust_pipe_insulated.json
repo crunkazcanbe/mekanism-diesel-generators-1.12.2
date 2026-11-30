@@ -1,0 +1,21 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " W ",
+  "WPW",
+  " W "
+ ],
+ "key": {
+  "P": {
+   "item": "mekanismdieselgenerators:exhaust_pipe"
+  },
+  "W": {
+   "item": "minecraft:wool",
+   "data": 0
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:exhaust_pipe_insulated",
+  "count": 4
+ }
+}

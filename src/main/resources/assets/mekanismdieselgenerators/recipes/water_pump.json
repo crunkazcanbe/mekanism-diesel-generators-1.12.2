@@ -1,0 +1,45 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PBP",
+  "WCW",
+  "PPP"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:bucket"
+  },
+  "C": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitBasic"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ],
+  "P": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotCopper"
+   },
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotCopper"
+   }
+  ],
+  "W": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotCopper"
+   },
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotCopper"
+   }
+  ]
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:water_pump"
+ }
+}

@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/cooltower/cooltower","particle":"mekanismdieselgenerators:block/cooltower/cooltower"},"elements":[{"name":"upper","from":[0,0,6],"to":[10,16,16],"faces":{"north":{"uv":[0.03125,2.96875,0.34375,3.46875],"texture":"#0"},"east":{"uv":[8.40625,2.96875,8.71875,3.46875],"texture":"#0"}}}]}

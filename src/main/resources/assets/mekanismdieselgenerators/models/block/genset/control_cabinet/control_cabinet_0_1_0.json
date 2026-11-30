@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/genset/control_cabinet","particle":"mekanismdieselgenerators:block/genset/control_cabinet"},"elements":[{"name":"body","from":[2,0,2],"to":[16,16,16],"faces":{"north":{"uv":[4.8125,5.0625,5.6875,6.0625],"texture":"#0"},"west":{"uv":[10.0625,0.9375,10.9375,1.9375],"texture":"#0"}}}]}

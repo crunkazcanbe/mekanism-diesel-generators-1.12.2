@@ -1,0 +1,36 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PXP",
+  "RFR",
+  "PDP"
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:dye",
+   "data": 1
+  },
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "P": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotIron"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "R": {
+   "item": "mekanismdieselgenerators:connecting_rod"
+  },
+  "X": {
+   "item": "mekanismdieselgenerators:engine_piston"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:petrol_cylinder_block",
+  "count": 2
+ }
+}

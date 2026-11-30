@@ -1,0 +1,875 @@
+{
+ "genset.idle_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset.idle_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset/genset_idle_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset.n324_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset.n324_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset/genset_n324_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset.n500_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset.n500_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset/genset_n500_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset.n612_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset.n612_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset/genset_n612_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset.n669_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset.n669_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset/genset_n669_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset.n767_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset.n767_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset/genset_n767_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset.n830_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset.n830_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset/genset_n830_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset.rampdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset.rampdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset/genset_rampdown",
+    "stream": true
+   }
+  ]
+ },
+ "genset.rampup": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset.rampup",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset/genset_rampup",
+    "stream": true
+   }
+  ]
+ },
+ "genset.shutdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset.shutdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset/genset_shutdown",
+    "stream": true
+   }
+  ]
+ },
+ "genset.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset/genset_start",
+    "stream": true
+   }
+  ]
+ },
+ "genset12.idle_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset12.idle_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset12/genset12_idle_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset12.n324_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset12.n324_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset12/genset12_n324_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset12.n500_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset12.n500_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset12/genset12_n500_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset12.n612_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset12.n612_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset12/genset12_n612_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset12.n669_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset12.n669_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset12/genset12_n669_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset12.n767_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset12.n767_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset12/genset12_n767_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset12.n830_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset12.n830_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset12/genset12_n830_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset12.rampdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset12.rampdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset12/genset12_rampdown",
+    "stream": true
+   }
+  ]
+ },
+ "genset12.rampup": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset12.rampup",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset12/genset12_rampup",
+    "stream": true
+   }
+  ]
+ },
+ "genset12.shutdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset12.shutdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset12/genset12_shutdown",
+    "stream": true
+   }
+  ]
+ },
+ "genset12.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset12.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset12/genset12_start",
+    "stream": true
+   }
+  ]
+ },
+ "genset8.idle_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset8.idle_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset8/genset8_idle_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset8.rampdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset8.rampdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset8/genset8_rampdown",
+    "stream": true
+   }
+  ]
+ },
+ "genset8.rampup": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset8.rampup",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset8/genset8_rampup",
+    "stream": true
+   }
+  ]
+ },
+ "genset8.run_full_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset8.run_full_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset8/genset8_run_full_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset8.run_half_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset8.run_half_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset8/genset8_run_half_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset8.run_noload_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset8.run_noload_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset8/genset8_run_noload_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset8.shutdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset8.shutdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset8/genset8_shutdown",
+    "stream": true
+   }
+  ]
+ },
+ "genset8.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset8.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset8/genset8_start",
+    "stream": true
+   }
+  ]
+ },
+ "genset6.idle_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset6.idle_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset6/genset6_idle_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset6.rampdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset6.rampdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset6/genset6_rampdown",
+    "stream": true
+   }
+  ]
+ },
+ "genset6.rampup": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset6.rampup",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset6/genset6_rampup",
+    "stream": true
+   }
+  ]
+ },
+ "genset6.run_full_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset6.run_full_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset6/genset6_run_full_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset6.run_half_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset6.run_half_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset6/genset6_run_half_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset6.run_noload_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset6.run_noload_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset6/genset6_run_noload_loop",
+    "stream": false
+   }
+  ]
+ },
+ "genset6.shutdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset6.shutdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset6/genset6_shutdown",
+    "stream": true
+   }
+  ]
+ },
+ "genset6.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.genset6.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:genset6/genset6_start",
+    "stream": true
+   }
+  ]
+ },
+ "petrol8.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.petrol8.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:petrol8/petrol8_start",
+    "stream": true
+   }
+  ]
+ },
+ "petrol8.idle_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.petrol8.idle_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:petrol8/petrol8_idle_loop",
+    "stream": false
+   }
+  ]
+ },
+ "petrol8.run_noload_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.petrol8.run_noload_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:petrol8/petrol8_run_noload_loop",
+    "stream": false
+   }
+  ]
+ },
+ "petrol8.run_half_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.petrol8.run_half_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:petrol8/petrol8_run_half_loop",
+    "stream": false
+   }
+  ]
+ },
+ "petrol8.run_full_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.petrol8.run_full_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:petrol8/petrol8_run_full_loop",
+    "stream": false
+   }
+  ]
+ },
+ "petrol8.rampup": {
+  "subtitle": "subtitles.mekanismdieselgenerators.petrol8.rampup",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:petrol8/petrol8_rampup",
+    "stream": false
+   }
+  ]
+ },
+ "petrol8.rampdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.petrol8.rampdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:petrol8/petrol8_rampdown",
+    "stream": false
+   }
+  ]
+ },
+ "petrol8.shutdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.petrol8.shutdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:petrol8/petrol8_shutdown",
+    "stream": true
+   }
+  ]
+ },
+ "tdi.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.tdi.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:tdi/tdi_start",
+    "stream": true
+   }
+  ]
+ },
+ "tdi.idle_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.tdi.idle_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:tdi/tdi_idle_loop",
+    "stream": false
+   }
+  ]
+ },
+ "tdi.run_noload_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.tdi.run_noload_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:tdi/tdi_run_noload_loop",
+    "stream": false
+   }
+  ]
+ },
+ "tdi.run_half_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.tdi.run_half_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:tdi/tdi_run_half_loop",
+    "stream": false
+   }
+  ]
+ },
+ "tdi.run_full_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.tdi.run_full_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:tdi/tdi_run_full_loop",
+    "stream": false
+   }
+  ]
+ },
+ "tdi.rampup": {
+  "subtitle": "subtitles.mekanismdieselgenerators.tdi.rampup",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:tdi/tdi_rampup",
+    "stream": false
+   }
+  ]
+ },
+ "tdi.rampdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.tdi.rampdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:tdi/tdi_rampdown",
+    "stream": false
+   }
+  ]
+ },
+ "tdi.shutdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.tdi.shutdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:tdi/tdi_shutdown",
+    "stream": true
+   }
+  ]
+ },
+ "heli.idle_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.heli.idle_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:heli/heli_idle_loop",
+    "stream": false
+   }
+  ]
+ },
+ "heli.low_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.heli.low_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:heli/heli_low_loop",
+    "stream": false
+   }
+  ]
+ },
+ "heli.mid_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.heli.mid_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:heli/heli_mid_loop",
+    "stream": false
+   }
+  ]
+ },
+ "heli.high_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.heli.high_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:heli/heli_high_loop",
+    "stream": false
+   }
+  ]
+ },
+ "heli.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.heli.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:heli/heli_start",
+    "stream": false
+   }
+  ]
+ },
+ "heli.rampup": {
+  "subtitle": "subtitles.mekanismdieselgenerators.heli.rampup",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:heli/heli_rampup",
+    "stream": false
+   }
+  ]
+ },
+ "heli.rampdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.heli.rampdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:heli/heli_rampdown",
+    "stream": false
+   }
+  ]
+ },
+ "heli.shutdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.heli.shutdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:heli/heli_shutdown",
+    "stream": false
+   }
+  ]
+ },
+ "turbine.idle_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.turbine.idle_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:turbine/turbine_idle_loop",
+    "stream": false
+   }
+  ]
+ },
+ "turbine.low_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.turbine.low_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:turbine/turbine_low_loop",
+    "stream": false
+   }
+  ]
+ },
+ "turbine.mid_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.turbine.mid_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:turbine/turbine_mid_loop",
+    "stream": false
+   }
+  ]
+ },
+ "turbine.high_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.turbine.high_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:turbine/turbine_high_loop",
+    "stream": false
+   }
+  ]
+ },
+ "turbine.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.turbine.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:turbine/turbine_start",
+    "stream": false
+   }
+  ]
+ },
+ "turbine.rampup": {
+  "subtitle": "subtitles.mekanismdieselgenerators.turbine.rampup",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:turbine/turbine_rampup",
+    "stream": false
+   }
+  ]
+ },
+ "turbine.rampdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.turbine.rampdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:turbine/turbine_rampdown",
+    "stream": false
+   }
+  ]
+ },
+ "turbine.shutdown": {
+  "subtitle": "subtitles.mekanismdieselgenerators.turbine.shutdown",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:turbine/turbine_shutdown",
+    "stream": false
+   }
+  ]
+ },
+ "motor.drive.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.run_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_drive_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "motor.drive.start_8": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_drive_start_8",
+    "stream": false
+   }
+  ]
+ },
+ "motor.drive.start_13": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_drive_start_13",
+    "stream": false
+   }
+  ]
+ },
+ "motor.drive.start_20": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_drive_start_20",
+    "stream": false
+   }
+  ]
+ },
+ "motor.drive.stop_16": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_drive_stop_16",
+    "stream": false
+   }
+  ]
+ },
+ "motor.drive.stop_10": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_drive_stop_10",
+    "stream": false
+   }
+  ]
+ },
+ "motor.bundle.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.run_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_bundle_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "motor.bundle.start_8": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_bundle_start_8",
+    "stream": false
+   }
+  ]
+ },
+ "motor.bundle.start_13": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_bundle_start_13",
+    "stream": false
+   }
+  ]
+ },
+ "motor.bundle.start_20": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_bundle_start_20",
+    "stream": false
+   }
+  ]
+ },
+ "motor.bundle.stop_16": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_bundle_stop_16",
+    "stream": false
+   }
+  ]
+ },
+ "motor.bundle.stop_10": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_bundle_stop_10",
+    "stream": false
+   }
+  ]
+ },
+ "fuel.refinery.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:fuel/refinery_start",
+    "stream": false
+   }
+  ]
+ },
+ "fuel.refinery.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.run",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:fuel/refinery_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "fuel.refinery.stop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:fuel/refinery_stop",
+    "stream": false
+   }
+  ]
+ },
+ "fuel.oil_press.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:fuel/oil_press_start",
+    "stream": false
+   }
+  ]
+ },
+ "fuel.oil_press.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.run",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:fuel/oil_press_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "fuel.oil_press.stop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:fuel/oil_press_stop",
+    "stream": false
+   }
+  ]
+ },
+ "fuel.biodiesel_reactor.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:fuel/biodiesel_reactor_start",
+    "stream": false
+   }
+  ]
+ },
+ "fuel.biodiesel_reactor.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.run",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:fuel/biodiesel_reactor_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "fuel.biodiesel_reactor.stop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:fuel/biodiesel_reactor_stop",
+    "stream": false
+   }
+  ]
+ },
+ "fuel.oil_blender.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:fuel/oil_blender_start",
+    "stream": false
+   }
+  ]
+ },
+ "fuel.oil_blender.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.run",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:fuel/oil_blender_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "fuel.oil_blender.stop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:fuel/oil_blender_stop",
+    "stream": false
+   }
+  ]
+ },
+ "fuel.oil_pumpjack.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:fuel/oil_pumpjack_start",
+    "stream": false
+   }
+  ]
+ },
+ "fuel.oil_pumpjack.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.run",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:fuel/oil_pumpjack_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "fuel.oil_pumpjack.stop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:fuel/oil_pumpjack_stop",
+    "stream": false
+   }
+  ]
+ }
+}

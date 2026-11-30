@@ -1,0 +1,27 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PBP",
+  "XWX",
+  "PBP"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:iron_bars"
+  },
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "W": {
+   "item": "minecraft:wool",
+   "data": 0
+  },
+  "X": {
+   "item": "mekanismdieselgenerators:exhaust_pipe"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:exhaust_silencer"
+ }
+}

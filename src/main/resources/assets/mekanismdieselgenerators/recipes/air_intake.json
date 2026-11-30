@@ -1,0 +1,29 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "BBB",
+  "BFB",
+  "BEB"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:iron_bars"
+  },
+  "E": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitElite"
+   },
+   {
+    "item": "minecraft:observer"
+   }
+  ],
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:air_intake",
+  "count": 2
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PGP",
+  "GKG",
+  "PGP"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "K": {
+   "type": "forge:ore_dict",
+   "ore": "blockSteel"
+  },
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:fuel_tank_block",
+  "count": 2
+ }
+}

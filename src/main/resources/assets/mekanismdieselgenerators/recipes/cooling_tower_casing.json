@@ -1,0 +1,27 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "CCC",
+  "CIC",
+  "CCC"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:concrete",
+   "data": 8
+  },
+  "I": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotIron"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ]
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:cooling_tower_casing",
+  "count": 8
+ }
+}

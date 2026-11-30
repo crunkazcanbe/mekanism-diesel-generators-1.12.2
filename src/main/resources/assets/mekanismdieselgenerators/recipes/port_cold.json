@@ -1,0 +1,31 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " U ",
+  "CFC",
+  " I "
+ ],
+ "key": {
+  "C": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitBasic"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ],
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "I": {
+   "item": "minecraft:ice"
+  },
+  "U": {
+   "item": "mekanismdieselgenerators:water_pump"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:port_cold"
+ }
+}

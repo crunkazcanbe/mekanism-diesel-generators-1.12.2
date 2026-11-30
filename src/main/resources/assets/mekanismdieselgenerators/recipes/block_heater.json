@@ -1,0 +1,42 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PCP",
+  "WMW",
+  "PBP"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:bucket"
+  },
+  "C": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitBasic"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ],
+  "M": {
+   "item": "minecraft:magma"
+  },
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "W": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotCopper"
+   },
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotCopper"
+   }
+  ]
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:block_heater"
+ }
+}

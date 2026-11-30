@@ -1,0 +1,27 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PXP",
+  "RFR",
+  "PXP"
+ ],
+ "key": {
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "R": {
+   "item": "mekanismdieselgenerators:connecting_rod"
+  },
+  "X": {
+   "item": "mekanismdieselgenerators:engine_piston"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:cylinder_block",
+  "count": 2
+ }
+}
