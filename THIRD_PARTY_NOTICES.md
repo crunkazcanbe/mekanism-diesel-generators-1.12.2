@@ -55,3 +55,9 @@ https://www.curseforge.com/minecraft/mc-mods/mekanism-more-machine): Large Chemi
 Separator, Large Pigment Mixer and Large Rotary Condensentrator, recoloured and reworked
 (`tools/gen_mmm_refinery.py`, `tools/gen_mmm_fuel_machines.py`). The MIT license text above applies, with
 "Copyright (c) Lost Myself" for these files.
+
+## Offshore platform and refinery site templates
+
+Upstream 1.5.0: no third-party assets are copied. The original templates name Create Deco, Create, Chipped and other
+mods' blocks; the 1.12.2 port reads those templates as data and places vanilla stand-ins (and our offshore steel
+block) instead (`util/StateParse`), so no textures or models of those mods are used or shipped.

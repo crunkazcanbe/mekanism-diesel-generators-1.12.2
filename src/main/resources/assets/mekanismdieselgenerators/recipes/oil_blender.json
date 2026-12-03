@@ -1,0 +1,40 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PBP",
+  "CFC",
+  "PUP"
+ ],
+ "key": {
+  "B": [
+   {
+    "item": "minecraft:bucket"
+   },
+   {
+    "item": "minecraft:bucket"
+   }
+  ],
+  "C": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitBasic"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ],
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "U": {
+   "item": "mekanismdieselgenerators:fuel_pump"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:oil_blender"
+ }
+}

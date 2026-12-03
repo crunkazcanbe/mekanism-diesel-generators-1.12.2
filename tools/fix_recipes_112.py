@@ -16,6 +16,17 @@ ITEM = {
     'minecraft:magma_block': {'item': 'minecraft:magma'},
     'minecraft:bamboo': {'item': 'minecraft:reeds'},
     'minecraft:stone': {'item': 'minecraft:stone', 'data': 0},
+    'minecraft:black_wool': {'item': 'minecraft:wool', 'data': 15},
+    'create:andesite_alloy': {'item': 'create:ingredient', 'data': 15},   # Create Legacy+ ingredient meta
+    'minecraft:dried_kelp': {'item': 'minecraft:dye', 'data': 0},
+    'minecraft:glass_pane': {'type': 'forge:ore_dict', 'ore': 'paneGlass'},
+    'minecraft:polished_andesite': {'item': 'minecraft:stone', 'data': 6},
+    'minecraft:smooth_stone': {'item': 'minecraft:stone', 'data': 0},
+    'minecraft:blast_furnace': {'item': 'minecraft:furnace'},
+    'minecraft:cyan_dye': {'item': 'minecraft:dye', 'data': 6},
+    'minecraft:green_dye': {'item': 'minecraft:dye', 'data': 2},
+    'minecraft:orange_dye': {'item': 'minecraft:dye', 'data': 14},
+    'minecraft:purple_dye': {'item': 'minecraft:dye', 'data': 5},
 }
 ORE = {'mdgFuelTankCore': 'blockSteel'}
 

@@ -32,6 +32,9 @@ public final class MachineData {
     public final BlockPos outlet;
     public final List<Port> ports;
     public final double cx, cy, cz;
+    /** controller category ("power", "process", ...; upstream 1.5.0), or null */
+    @Nullable
+    public final String category;
     private final Map<String, Cell[]> byModule = new HashMap<>();
     private final Map<String, BlockPos> modulePos = new HashMap<>();
     private final Map<Cell, List<AxisAlignedBB>[]> shapes = new HashMap<>();
@@ -48,6 +51,8 @@ public final class MachineData {
             JsonArray size = m.getAsJsonArray("size");
             if (size.get(0).getAsInt() != def.sx() || size.get(1).getAsInt() != def.sy() || size.get(2).getAsInt() != def.sz())
                 throw new IllegalStateException(type.id() + ": size mismatch for module " + def.name());
+            if (m.has("count") ? m.get("count").getAsInt() != def.cells() : def.cells() > 0)
+                throw new IllegalStateException(type.id() + ": cell count mismatch for module " + def.name());
             this.modulePos.put(def.name(), pos(m.getAsJsonArray("pos")));
             this.byModule.put(def.name(), new Cell[def.cellCount()]);
         }
@@ -62,6 +67,7 @@ public final class MachineData {
         }
         this.cells = Collections.unmodifiableList(list);
         this.controller = pos(json.getAsJsonArray("controller"));
+        this.category = json.has("category") && !json.get("category").isJsonNull() ? json.get("category").getAsString() : null;
         this.outlet = json.get("outlet").isJsonNull() ? null : pos(json.getAsJsonArray("outlet"));
         List<Port> ports = new ArrayList<>();
         for (JsonElement e : json.getAsJsonArray("ports")) {
@@ -69,6 +75,8 @@ public final class MachineData {
             ports.add(new Port(PortKind.valueOf(p.get("kind").getAsString().toUpperCase(Locale.ROOT)),
                     pos(p.getAsJsonArray("pos")), EnumFacing.byName(p.get("face").getAsString())));
         }
+        if (type.shaftOutput() && ports.stream().noneMatch(p -> p.kind == PortKind.FE))
+            for (Cell c : list) if (c.symbol == 'K') ports.add(new Port(PortKind.FE, c.local, type.driveSide()));   // 1.12.2: FE out where the shaft would be
         this.ports = Collections.unmodifiableList(ports);
         List<Fan> fans = new ArrayList<>();
         if (json.has("fans")) {
@@ -228,5 +236,6 @@ public final class MachineData {
         public EnumFacing face() { return face; }
     }
 
-    public enum PortKind { FUEL, FE, COLD, HOT, STEAM, ITEM, FLUID, FEIN, GASOUT, OIL }
+    /** HFO heavy fuel, NG gas (dual fuel), AIR starting air, OILOUT used oil out (upstream 1.5.0) */
+    public enum PortKind { FUEL, FE, COLD, HOT, STEAM, ITEM, FLUID, FEIN, GASOUT, OIL, HFO, NG, AIR, OILOUT }
 }

@@ -22,12 +22,21 @@ public final class Maintenance {
     private static final double WEAR_TICKS = 600;
     private final MachineType type;
     private double oil = 1, wear;
+    /** upstream 1.5.0 oil loop (W50, ship engine): oil out in the external loop, share of used oil in the sump */
+    private int inLoop;
+    private double dirty;
+    public static final double LOOP_MAX = 0.4;
     @Nullable
     private Part broken;
 
     public Maintenance(MachineType type) { this.type = type; }
 
     public double oil() { return oil; }
+
+    public double dirty() { return dirty; }
+
+    /** oil level counting what is out in the loop (up to 40 % of the sump) */
+    public double oilWithLoop() { return Math.min(1, oil + Math.min(inLoop, LOOP_MAX * sumpMb()) / (double) sumpMb()); }
 
     public double wear() { return wear; }
 
@@ -37,12 +46,17 @@ public final class Maintenance {
     public int sumpMb() { return 1000 * (int) Math.max(1L, Math.round(type.defaultFe / 16384.0)); }
 
     @Nullable
-    public Part tick(double load, double temperature, Random rng) {
+    public Part tick(double load, double temperature, Random rng) { return tick(load, temperature, rng, false); }
+
+    @Nullable
+    public Part tick(double load, double temperature, Random rng, boolean notCirculated) {
         if (!Config.BREAKDOWNS || broken != null) return null;
         oil = Math.max(0, oil - (0.25 + 0.75 * load) / (Config.OIL_MINUTES * 1200));
-        double starve = oil < LOW_OIL ? (LOW_OIL - oil) / LOW_OIL : 0;
+        double lub = oilWithLoop();
+        double starve = lub < LOW_OIL ? (LOW_OIL - lub) / LOW_OIL : 0;
+        if (notCirculated) starve = Math.max(starve, 0.5);
         double heat = !type.isTurbine() && temperature > 100 ? (temperature - 100) / 10 : 0;
-        double stress = starve + heat;
+        double stress = starve + heat + 0.3 * dirty * (0.25 + 0.75 * load);
         if (stress <= 0) {
             wear = Math.max(0, wear - 1 / 6000.0);
             return null;
@@ -78,10 +92,27 @@ public final class Maintenance {
     }
 
     public int fillOil(FluidStack s, boolean execute) {
-        if (!isLubricant(s)) return 0;
+        boolean used = s != null && s.getFluid() != null && "used_engine_oil".equals(s.getFluid().getName());
+        if (!used && !isLubricant(s)) return 0;
         int room = (int) Math.floor((1 - oil) * sumpMb());
         int take = Math.min(room, s.amount);
-        if (execute && take > 0) oil = Math.min(1, oil + (double) take / sumpMb());
+        if (execute && take > 0) {
+            double add = (double) take / sumpMb();
+            dirty = (dirty * oil + (used ? add : 0)) / Math.max(1e-6, oil + add);
+            oil = Math.min(1, oil + add);
+            inLoop = Math.max(0, inLoop - take);
+        }
+        return take;
+    }
+
+    /** pump oil out into the external loop (keeps 10 % in the sump) */
+    public int takeOil(int max, boolean execute) {
+        int can = (int) Math.floor((oil - 0.1) * sumpMb());
+        int take = Math.max(0, Math.min(max, can));
+        if (execute && take > 0) {
+            oil -= (double) take / sumpMb();
+            inLoop += take;
+        }
         return take;
     }
 
@@ -94,12 +125,16 @@ public final class Maintenance {
     public void save(NBTTagCompound tag) {
         tag.setDouble("oil", oil);
         tag.setDouble("wear", wear);
+        tag.setDouble("dirty", dirty);
+        tag.setInteger("inLoop", inLoop);
         if (broken != null) tag.setString("broken", broken.name());
     }
 
     public void load(NBTTagCompound tag) {
         oil = tag.hasKey("oil") ? tag.getDouble("oil") : 1;
         wear = tag.getDouble("wear");
+        dirty = tag.getDouble("dirty");
+        inLoop = tag.getInteger("inLoop");
         broken = null;
         if (tag.hasKey("broken")) {
             try {

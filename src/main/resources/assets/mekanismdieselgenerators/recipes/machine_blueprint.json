@@ -4,10 +4,16 @@
   "PBP"
  ],
  "key": {
-  "B": {
-   "item": "minecraft:dye",
-   "data": 4
-  },
+  "B": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "dyeBlue"
+   },
+   {
+    "item": "minecraft:dye",
+    "data": 4
+   }
+  ],
   "P": {
    "item": "minecraft:paper"
   }

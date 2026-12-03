@@ -8,9 +8,16 @@
   "C": {
    "item": "mekanismdieselgenerators:cooling_tower_casing"
   },
-  "G": {
-   "item": "minecraft:glass_pane"
-  },
+  "G": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "paneGlass"
+   },
+   {
+    "type": "forge:ore_dict",
+    "ore": "paneGlass"
+   }
+  ],
   "X": [
    {
     "type": "forge:ore_dict",

@@ -1,0 +1,33 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PBP",
+  "CSC",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "B": {
+   "item": "minecraft:bucket"
+  },
+  "C": {
+   "item": "create:ingredient",
+   "data": 15
+  },
+  "S": {
+   "item": "create:shaft"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:air_compressor"
+ }
+}

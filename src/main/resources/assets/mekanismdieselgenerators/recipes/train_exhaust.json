@@ -1,0 +1,29 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "I",
+  "S",
+  "P"
+ ],
+ "key": {
+  "P": {
+   "item": "mekanismdieselgenerators:exhaust_pipe"
+  },
+  "S": {
+   "item": "mekanismdieselgenerators:exhaust_stack"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:train_exhaust"
+ }
+}

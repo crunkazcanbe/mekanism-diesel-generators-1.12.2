@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/hydrogen_plant/hydrogen_plant","particle":"mekanismdieselgenerators:block/hydrogen_plant/hydrogen_plant"},"elements":[{"name":"convection","from":[0,0,4],"to":[12,16,16],"faces":{"north":{"uv":[15.10938,3.42188,15.29688,3.67188],"texture":"#0"},"east":{"uv":[14.89062,3.42188,15.07812,3.67188],"texture":"#0"}}}]}

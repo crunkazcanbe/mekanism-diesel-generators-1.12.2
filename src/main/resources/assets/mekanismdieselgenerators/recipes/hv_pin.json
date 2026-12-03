@@ -1,0 +1,21 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " B ",
+  "BBB",
+  " S "
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:brick"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:hv_pin",
+  "count": 2
+ }
+}

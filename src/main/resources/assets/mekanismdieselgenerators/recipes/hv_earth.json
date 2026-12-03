@@ -1,0 +1,20 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " S ",
+  "SIS"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_bars"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:hv_earth",
+  "count": 2
+ }
+}

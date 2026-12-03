@@ -1,0 +1,32 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PMP",
+  "FSF",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "M": {
+   "item": "create:mechanical_pump"
+  },
+  "F": {
+   "item": "mekanismdieselgenerators:normal_steel_fluid_pipe"
+  },
+  "S": {
+   "item": "create:shaft"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:shaft_pump"
+ }
+}

@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/ofs_ko_drum/ofs_ko_drum","particle":"mekanismdieselgenerators:block/ofs_ko_drum/ofs_ko_drum"},"elements":[{"name":"ves_0","from":[0,0,2],"to":[16,16,14],"faces":{"north":{"uv":[4.34375,1.75,4.84375,2.25],"texture":"#0"},"south":{"uv":[5.53125,1.75,6.03125,2.25],"texture":"#0"}}}]}

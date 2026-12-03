@@ -46,6 +46,8 @@ import java.util.Objects;
  * fire, idle), throttle notches that follow the power drawn from the FE port, fuel burnt by its energy content, the
  * marine engine's switch to heavy fuel, a thermostat + water circuit (cold port in, hot port out) or a radiator, overheat
  * shutdown, turbine exhaust heat and steam, oil and breakdowns, redstone control on the control panel.
+ * Updated to upstream 1.5.0: dual fuel (gas mode), starting air, the external oil loop, fuel table efficiencies,
+ * idle fuel per engine, output following a fuel shortfall, redstone on any cell.
  * Modified for the 1.12.2 port: Forge 1.12 capabilities / FluidTank, the cell index of TileFormedPart, packets to
  * watching players instead of block updates. Based on Mekanism Diesel Generators by JambonBeurre78 (Apache-2.0).
  */
@@ -91,6 +93,16 @@ public class TileGensetController extends TileFormedPart implements ITickable {
     private int heavyTimer, lightFlush;
     private double steamDebt;
     private boolean partsChecked;
+    // upstream 1.5.0: dual fuel (W50 gas mode), the oil loop (W50, ship engine), fuel shortfall
+    private boolean onGas;
+    private double pilotDebt;
+    private int gasStarved;
+    private int oilOutThisSecond, oilFlow, oilThisTick, oilInThisTick;
+    private long oilTick, oilInTick;
+    private boolean oilCirculating = true;
+    private int firingTicks;
+    private static final int OIL_PRIME_TICKS = 2400;
+    private double fuelShare = 1;
     private float fanAngle, fanAnglePrev;
     @Nullable
     private Object sound;      // client: the GensetSoundController
@@ -109,6 +121,10 @@ public class TileGensetController extends TileFormedPart implements ITickable {
         public boolean canFillFluidType(FluidStack s) { return ModFluids.isWater(s.getFluid()); }
     };
     private final FluidTank hot = new Tank(4000);
+    private final FluidTank gas = new Tank(64000) {
+        @Override
+        public boolean canFillFluidType(FluidStack s) { return acceptsGas(type(), s); }
+    };
 
     public TileGensetController() {}
 
@@ -117,6 +133,20 @@ public class TileGensetController extends TileFormedPart implements ITickable {
     private void setType(MachineType t) {
         this.type = t;
         if (this.maintenance == null) this.maintenance = new Maintenance(t);
+    }
+
+    /** the tanks' sizes for this engine (also before the first tick: generated sites fill them at once) */
+    public void sizeTanks() {
+        if (type() == null) return;
+        int cap = type.fuelTankSize(Config.FUEL_TANK);
+        if (fuel.getCapacity() != cap) fuel.setCapacity(cap);
+        if (heavy.getCapacity() != 2 * cap) heavy.setCapacity(2 * cap);
+        if (gas.getCapacity() != 2 * cap) gas.setCapacity(2 * cap);
+        int water = Math.max(4000, coolantFlow() * 20);
+        if (cold.getCapacity() != water) {
+            cold.setCapacity(water);
+            hot.setCapacity(water);
+        }
     }
 
     public MachineType type() {
@@ -137,7 +167,7 @@ public class TileGensetController extends TileFormedPart implements ITickable {
     public final IEnergyStorage energyPort = new IEnergyStorage() {
         @Override
         public int receiveEnergy(int maxReceive, boolean simulate) {
-            if (!starterOn() || maxReceive <= 0) return 0;
+            if (!starterOn() || maxReceive <= 0 || type().airStart() && !Config.AIR_FROM_FE) return 0;
             if (starter < 0) starter = starterCapacity();
             int r = (int) Math.min(maxReceive, Math.floor(starterCapacity() - starter));
             if (r <= 0) return 0;
@@ -168,7 +198,7 @@ public class TileGensetController extends TileFormedPart implements ITickable {
         public boolean canExtract() { return true; }
 
         @Override
-        public boolean canReceive() { return starterOn() && starter < starterCapacity(); }
+        public boolean canReceive() { return starterOn() && (!type().airStart() || Config.AIR_FROM_FE) && starter < starterCapacity(); }
     };
 
     public final IFluidHandler fuelPort = new IFluidHandler() {
@@ -202,13 +232,138 @@ public class TileGensetController extends TileFormedPart implements ITickable {
     public final IFluidHandler oilPort = new IFluidHandler() {
         @Override
         public IFluidTankProperties[] getTankProperties() {
-            return new IFluidTankProperties[]{new FluidTankProperties(null, maintenance().sumpMb(), true, false)};
+            return new IFluidTankProperties[]{new FluidTankProperties(type().oilLoop() ? usedOil(maintenance().takeOil(Integer.MAX_VALUE, false)) : null,
+                    maintenance().sumpMb(), true, type().oilLoop())};
         }
 
         @Override
         public int fill(FluidStack s, boolean doFill) {
-            int n = maintenance().fillOil(s, doFill);
+            int n = fillLoopOil(s, doFill);
             if (n > 0 && doFill) markDirty();
+            return n;
+        }
+
+        @Nullable
+        @Override
+        public FluidStack drain(FluidStack s, boolean doDrain) { return type().oilLoop() ? oilOutPort.drain(s, doDrain) : null; }
+
+        @Nullable
+        @Override
+        public FluidStack drain(int m, boolean doDrain) { return type().oilLoop() ? oilOutPort.drain(m, doDrain) : null; }
+    };
+
+    @Nullable
+    private static FluidStack usedOil(int mb) {
+        Fluid f = FluidRegistry.getFluid("used_engine_oil");
+        return f == null || mb <= 0 ? null : new FluidStack(f, mb);
+    }
+
+    /** 1.12.2 port: oil back from the loop, at most twice the circulation need per tick on an oil-loop engine (so two engines on one return line both get theirs) */
+    private int fillLoopOil(FluidStack s, boolean doFill) {
+        if (!type().oilLoop() || s == null) return maintenance().fillOil(s, doFill);
+        long now = world == null ? 0 : world.getTotalWorldTime();
+        if (now != oilInTick) {
+            oilInTick = now;
+            oilInThisTick = 0;
+        }
+        int cap = Math.max(0, 2 * oilLoopNeed() - oilInThisTick);
+        if (cap <= 0) return 0;
+        int n = maintenance().fillOil(s.amount > cap ? new FluidStack(s, cap) : s, doFill);
+        if (doFill) oilInThisTick += n;
+        return n;
+    }
+
+    /** used oil out to the lube separator / back in through the oil port (upstream 1.5.0 oil loop) */
+    public final IFluidHandler oilOutPort = new IFluidHandler() {
+        @Override
+        public IFluidTankProperties[] getTankProperties() {
+            return new IFluidTankProperties[]{new FluidTankProperties(usedOil(state != EngineState.OFF ? maintenance().takeOil(Integer.MAX_VALUE, false) : 0),
+                    maintenance().sumpMb(), true, true)};
+        }
+
+        @Override
+        public int fill(FluidStack s, boolean doFill) {
+            int n = fillLoopOil(s, doFill);
+            if (n > 0 && doFill) markDirty();
+            return n;
+        }
+
+        @Nullable
+        @Override
+        public FluidStack drain(FluidStack s, boolean doDrain) {
+            return s != null && s.getFluid() != null && "used_engine_oil".equals(s.getFluid().getName()) ? drain(s.amount, doDrain) : null;
+        }
+
+        @Nullable
+        @Override
+        public FluidStack drain(int m, boolean doDrain) {
+            // 1.12.2 port: the engine's own oil pump gives at most twice the circulation it needs per tick, so two engines
+            // on one return line both circulate (the first pump each tick took the line's whole budget and the other broke)
+            long now = world == null ? 0 : world.getTotalWorldTime();
+            if (now != oilTick) {
+                oilTick = now;
+                oilThisTick = 0;
+            }
+            int n = state != EngineState.OFF ? maintenance().takeOil(Math.min(m, Math.max(0, 2 * oilLoopNeed() - oilThisTick)), doDrain) : 0;
+            if (n <= 0) return null;
+            if (doDrain) {
+                oilThisTick += n;
+                oilOutThisSecond += n;
+                markDirty();
+            }
+            return usedOil(n);
+        }
+    };
+
+    public final IFluidHandler heavyPort = fillOnly(heavy);
+    /** upstream setGasSurplusOnly: a dual-fuel engine on a site's gas header takes only the gas nobody else on the line wants */
+    private boolean gasSurplusOnly;
+
+    public void setGasSurplusOnly(boolean on) {
+        gasSurplusOnly = on;
+        markDirty();
+    }
+
+    public final IFluidHandler gasPort = new GasPort();
+
+    private final class GasPort implements IFluidHandler, com.jambonbeurre78.mdg.pipe.SurplusSink {
+        private final IFluidHandler in = fillOnly(gas);
+
+        @Override
+        public boolean surplusOnly() { return gasSurplusOnly; }
+
+        @Override
+        public IFluidTankProperties[] getTankProperties() { return in.getTankProperties(); }
+
+        @Override
+        public int fill(FluidStack s, boolean doFill) { return in.fill(s, doFill); }
+
+        @Nullable
+        @Override
+        public FluidStack drain(FluidStack s, boolean doDrain) { return null; }
+
+        @Nullable
+        @Override
+        public FluidStack drain(int max, boolean doDrain) { return null; }
+    }
+
+    public static final int AIR_PER_START = 2000;
+
+    /** compressed air into the starting-air bottles (air-start engines) */
+    public final IFluidHandler airPort = new IFluidHandler() {
+        @Override
+        public IFluidTankProperties[] getTankProperties() { return new IFluidTankProperties[]{new FluidTankProperties(null, 6000, true, false)}; }
+
+        @Override
+        public int fill(FluidStack s, boolean doFill) {
+            if (!type().airStart() || s == null || s.getFluid() != com.jambonbeurre78.mdg.registry.ModFluids.COMPRESSED_AIR) return 0;
+            if (starter < 0) starter = starterCapacity();
+            int room = (int) Math.floor((starterCapacity() - starter) / starterPerMb());
+            int n = Math.max(0, Math.min(room, s.amount));
+            if (doFill && n > 0) {
+                starter += n * starterPerMb();
+                markDirty();
+            }
             return n;
         }
 
@@ -220,6 +375,26 @@ public class TileGensetController extends TileFormedPart implements ITickable {
         @Override
         public FluidStack drain(int m, boolean doDrain) { return null; }
     };
+
+    private double starterPerMb() { return (double) starterDraw() * Math.max(1, crankTicks()) / AIR_PER_START; }
+
+    private static IFluidHandler fillOnly(FluidTank tank) {
+        return new IFluidHandler() {
+            @Override
+            public IFluidTankProperties[] getTankProperties() { return tank.getTankProperties(); }
+
+            @Override
+            public int fill(FluidStack s, boolean doFill) { return tank.fill(s, doFill); }
+
+            @Nullable
+            @Override
+            public FluidStack drain(FluidStack s, boolean doDrain) { return null; }
+
+            @Nullable
+            @Override
+            public FluidStack drain(int m, boolean doDrain) { return null; }
+        };
+    }
 
     public final IFluidHandler coldPort = new IFluidHandler() {
         @Override
@@ -287,11 +462,23 @@ public class TileGensetController extends TileFormedPart implements ITickable {
     public static boolean acceptsFuel(MachineType type, @Nullable FluidStack s) {
         if (s == null || s.getFluid() == null) return false;
         List<String> list = type.kind == MachineType.Kind.DIESEL ? Config.DIESEL_FUELS : Config.MACHINE_FUELS.get(type);
-        return Config.listed(list == null ? type.defaultFuels() : list, s.getFluid().getName());
+        return FuelTable.allows(type.kind, s) && (Config.listed(list == null ? type.defaultFuels() : list, s.getFluid().getName()) || tagFuels(type).contains(s.getFluid().getName()));
+    }
+
+    /** upstream's fuel tags (data/.../tags/fluid/fuels): accepted on top of the config list, so the gas turbines burn the platform's own gas */
+    private static List<String> tagFuels(MachineType type) {
+        if (type.kind == MachineType.Kind.TURBINE && type != MachineType.HELI) return java.util.Arrays.asList("dry_gas", "compressed_gas", "natural_gas");
+        if (type.kind == MachineType.Kind.DIESEL) return java.util.Arrays.asList("gas_oil", "kerosene");
+        return java.util.Collections.emptyList();
+    }
+
+    public static boolean acceptsGas(MachineType type, @Nullable FluidStack s) {
+        return type.dualFuel() && s != null && s.getFluid() != null && FuelTable.allows(type.kind, s) && Config.listed(Config.W50_GAS, s.getFluid().getName());
     }
 
     public static boolean acceptsHeavyFuel(MachineType type, @Nullable FluidStack s) {
-        return type.kind == MachineType.Kind.MARINE && s != null && s.getFluid() != null && Config.listed(Config.HEAVY_FUELS, s.getFluid().getName());
+        return type.kind == MachineType.Kind.MARINE && s != null && s.getFluid() != null && FuelTable.allows(type.kind, s)
+                && Config.listed(Config.HEAVY_FUELS, s.getFluid().getName());
     }
 
     public boolean isFuelFluid(Fluid f) { return isFuel(new FluidStack(f, 1)); }
@@ -320,14 +507,7 @@ public class TileGensetController extends TileFormedPart implements ITickable {
         if (type() == null) return;
         if (!this.partsChecked) completeParts();
 
-        int cap = type.fuelTankSize(Config.FUEL_TANK);
-        if (fuel.getCapacity() != cap) fuel.setCapacity(cap);
-        if (heavy.getCapacity() != 2 * cap) heavy.setCapacity(2 * cap);
-        int water = Math.max(4000, coolantFlow() * 20);
-        if (cold.getCapacity() != water) {
-            cold.setCapacity(water);
-            hot.setCapacity(water);
-        }
+        sizeTanks();
 
         EngineState before = state;
         int notchBefore = notch;
@@ -347,6 +527,7 @@ public class TileGensetController extends TileFormedPart implements ITickable {
                 load = 0;
                 notch = 0;
                 onHeavy = false;
+                onGas = false;
                 if (wantRun && !empty(fuel) && starterReady()) setState(EngineState.CRANKING);
                 break;
             case CRANKING:
@@ -389,6 +570,7 @@ public class TileGensetController extends TileFormedPart implements ITickable {
 
         boolean firing = firing();
         fuelRate = 0;
+        if (!firing) fuelShare = 1;
         if (firing) burnFuel();
         tickRpm();
         boolean accelerating = state == EngineState.STARTING || rampTicks > 0;
@@ -410,7 +592,7 @@ public class TileGensetController extends TileFormedPart implements ITickable {
         producedPerTick = 0;
         if (state == EngineState.IDLE || state == EngineState.RUNNING) {
             double heater = onHeavy ? 0.97 : 1.0;
-            int produced = (int) Math.round(feMax() * load * exhaustEff * thermalFactor() * heater);
+            int produced = (int) Math.round(feMax() * load * exhaustEff * thermalFactor() * heater * fuelShare);
             producedPerTick = Math.min(produced, bufferSize() - energy);
             if (starterOn()) chargeStarter(starterDraw() * 0.25);
             energy = Math.min(bufferSize(), energy + produced);
@@ -419,8 +601,15 @@ public class TileGensetController extends TileFormedPart implements ITickable {
         if (type == MachineType.TURBINE) makeSteam(firing);
         pushHotWater();
         tickTemperature(ambient, firing);
+        if (type.oilLoop() && ws.getTotalWorldTime() % 20 == 0) {
+            oilCirculating = oilOutThisSecond >= oilLoopNeed() * 20;
+            oilFlow = oilOutThisSecond / 20;
+            oilOutThisSecond = 0;
+        }
+        firingTicks = firing ? firingTicks + 1 : 0;
         if (firing) {
-            Maintenance.Part part = maintenance().tick(load, temperature, ws.rand);
+            // 1.12.2 port: 2 minutes to prime the oil loop after a start (the lube separators need power from the running plant)
+            Maintenance.Part part = maintenance().tick(load, temperature, ws.rand, type.oilLoop() && !oilCirculating && firingTicks > OIL_PRIME_TICKS);
             if (part != null) breakDown(ws, part);
         }
 
@@ -478,8 +667,30 @@ public class TileGensetController extends TileFormedPart implements ITickable {
         return slow ? type.crankTicks() * 2 : type.crankTicks();
     }
 
+    public int oilLoopNeed() { return Math.max(1, maintenance().sumpMb() / 320); }
+
+    public boolean oilCirculating() { return oilCirculating; }
+
+    public int oilFlow() { return oilFlow; }
+
+    public boolean onGas() { return onGas; }
+
+    public FluidTank gasTank() { return gas; }
+
+    /** fuel share burnt at idle (upstream 1.5.0: per engine) */
+    public double idleFuel() { return type() == MachineType.W50 ? 0.03 : type() == MachineType.TURBINE ? 0.06 : 0.15; }
+
     private void marineFuelSwitch(boolean wantRun) {
         heavyTimer++;
+        if (type.dualFuel()) {
+            if (wantRun && !onGas && heavyTimer >= 1200 && !empty(gas) && !empty(fuel)) {
+                onGas = true;
+                onHeavy = false;
+            }
+            if (onGas && (empty(gas) && gasStarved++ > 100 || empty(fuel) || !wantRun)) onGas = false;
+            if (!empty(gas)) gasStarved = 0;
+            if (onGas) return;
+        }
         if (wantRun) {
             if (!onHeavy && heavyTimer >= 1200 && !empty(heavy)) onHeavy = true;
             if (onHeavy && empty(heavy)) onHeavy = false;
@@ -496,7 +707,8 @@ public class TileGensetController extends TileFormedPart implements ITickable {
         if (!firing || empty(cold)) return;
         Fluid steam = steamFluid();
         if (steam == null) return;
-        steamDebt += producedPerTick * 0.15 / 10.0;
+        double share = 0.15 + 0.85 * Math.max(load, setting);
+        steamDebt += feMax() * share * 0.15 / 10.0;
         int mb = Math.min((int) steamDebt, cold.getFluidAmount());
         if (mb <= 0) return;
         int room = hot.fill(new FluidStack(steam, mb), false);
@@ -544,15 +756,23 @@ public class TileGensetController extends TileFormedPart implements ITickable {
         if (rpm < 1 && target == 0) rpm = 0;
     }
 
+    private double efficiency() {
+        Double eff = Config.EFFICIENCY.get(type);
+        return eff == null ? type.defaultEfficiency : eff;
+    }
+
     private void burnFuel() {
+        if (onGas) {
+            burnGas();
+            return;
+        }
         FluidTank tank = onHeavy ? heavy : fuel;
-        double share = 0.15 + 0.85 * Math.max(load, setting);
+        double share = idleFuel() + (1 - idleFuel()) * Math.max(load, setting);
         if (type.fixedFuelRate()) {
             Double max = Config.FUEL_MAX.get(type);
-            fuelRate = (max == null ? type.defaultFuel : max) * share * Config.POWER_MULTIPLIER;
+            fuelRate = (max == null ? type.defaultFuel : max) * share * Config.POWER_MULTIPLIER * FuelEnergy.fixedRateFactor(tank.getFluid(), type.kind);
         } else {
-            Double eff = Config.EFFICIENCY.get(type);
-            double e = FuelEnergy.of(tank.getFluid()) * (eff == null ? type.defaultEfficiency : eff);
+            double e = FuelEnergy.of(tank.getFluid()) * efficiency() * FuelTable.efficiency(tank.getFluid(), type.kind);
             fuelRate = feMax() / Math.max(1.0, e) * share;
         }
         fuelRate *= Config.FUEL_MULTIPLIER;
@@ -561,19 +781,68 @@ public class TileGensetController extends TileFormedPart implements ITickable {
         if (mb <= 0) return;
         FluidStack drained = tank.drain(mb, true);
         int got = drained == null ? 0 : drained.amount;
+        if (got < mb && tank == heavy && !empty(fuel)) {
+            FluidStack more = fuel.drain(mb - got, true);
+            if (more != null) got += more.amount;
+        }
         burnedMb += got;
         fuelDebt -= mb;
         if (got < mb) fuelDebt = 0;
+        fuelShare = (double) got / mb;
+    }
+
+    /** gas mode: 99 % of the energy from gas, a 1 % diesel pilot; short gas is made up from heavy / light fuel */
+    private void burnGas() {
+        double share = idleFuel() + (1 - idleFuel()) * Math.max(load, setting);
+        double fe = feMax() * share;
+        double gasRate = fe * 0.99 / Math.max(1, FuelEnergy.of(gas.getFluid()) * efficiency() * FuelTable.efficiency(gas.getFluid(), type.kind));
+        double pilotRate = fe * 0.01 / Math.max(1, FuelEnergy.of(fuel.getFluid()) * efficiency() * FuelTable.efficiency(fuel.getFluid(), type.kind));
+        gasRate *= Config.FUEL_MULTIPLIER;
+        pilotRate *= Config.FUEL_MULTIPLIER;
+        fuelRate = gasRate + pilotRate;
+        fuelDebt += gasRate;
+        pilotDebt += pilotRate;
+        int mb = (int) fuelDebt;
+        if (mb > 0) {
+            FluidStack d = gas.drain(mb, true);
+            int got = d == null ? 0 : d.amount;
+            burnedMb += got;
+            fuelDebt -= mb;
+            double share2 = 1;
+            if (got < mb) {
+                fuelDebt = 0;
+                double feShort = fe * 0.99 * (mb - got) / mb, made = 0;
+                for (FluidTank t : new FluidTank[]{heavy, fuel}) {
+                    if (feShort - made <= 1e-6 || empty(t)) continue;
+                    double e = FuelEnergy.of(t.getFluid()) * efficiency() * FuelTable.efficiency(t.getFluid(), type.kind);
+                    if (e <= 0) continue;
+                    FluidStack l = t.drain((int) Math.ceil((feShort - made) / e * Config.FUEL_MULTIPLIER), true);
+                    if (l == null) continue;
+                    burnedMb += l.amount;
+                    fuelRate += l.amount;
+                    made += Math.min(feShort - made, l.amount * e / Config.FUEL_MULTIPLIER);
+                }
+                share2 = (fe * 0.99 - feShort + made) / (fe * 0.99);
+            }
+            fuelShare = Math.max(0, Math.min(1, share2));
+        }
+        int pm = (int) pilotDebt;
+        if (pm > 0) {
+            fuel.drain(pm, true);
+            pilotDebt -= pm;
+        }
     }
 
     private void pollRedstone() {
         boolean p = false;
-        for (MachineData.Cell c : data().cells) {
-            if (c.symbol == 'P' && this.world.isBlockPowered(world(c.local))) {
+        for (MachineData.Cell c : data().cells) {          // upstream 1.5.0: any cell takes the signal
+            if (this.world.isBlockPowered(world(c.local))) {
                 p = true;
                 break;
             }
         }
+        // the signal going off (HIGH) / on (LOW) also clears a manual start
+        if (p != powered && (redstoneMode == RedstoneMode.HIGH && !p || redstoneMode == RedstoneMode.LOW && p)) manualOn = false;
         powered = p;
     }
 
@@ -597,12 +866,23 @@ public class TileGensetController extends TileFormedPart implements ITickable {
     @Nullable
     private IEnergyStorage feTarget() {
         MachineData.Port p = port(MachineData.PortKind.FE);
-        return p == null ? null : neighbourCap(CapabilityEnergy.ENERGY, p);
+        if (p == null) return null;
+        EnumFacing face = Multiblock.toWorld(facing(), p.face);
+        return com.jambonbeurre78.mdg.compat.gt.GtEnergy.target(this.world, world(p.local).offset(face), face.getOpposite());     // FE, or GregTech EU
+    }
+
+    private int shaftDemand;
+    private long shaftDemandTick = -100;
+
+    /** a petrol unit's output shaft (Create) asks for this much FE per tick: counts as load even before the buffer has any */
+    public void shaftDemand(int fe) {
+        shaftDemand = fe;
+        shaftDemandTick = world.getTotalWorldTime();
     }
 
     private int demand() {
         IEnergyStorage t = feTarget();
-        int d = extractedLastTick;
+        int d = world.getTotalWorldTime() - shaftDemandTick <= 2 ? Math.max(extractedLastTick, shaftDemand) : extractedLastTick;
         if (t != null && t.canReceive()) d += t.receiveEnergy(feMax(), true);
         return d;
     }
@@ -648,6 +928,7 @@ public class TileGensetController extends TileFormedPart implements ITickable {
     }
 
     private void chargeStarter(double fe) {
+        if (type().airStart()) return;
         if (starter < 0) starter = starterCapacity();
         starter = Math.min(starterCapacity(), starter + fe);
     }
@@ -780,7 +1061,7 @@ public class TileGensetController extends TileFormedPart implements ITickable {
         l.add(new TextComponentTranslation(p + "coolant", cold.getFluidAmount(), hot.getFluidAmount()));
         l.add(new TextComponentTranslation(p + "exhaust", String.format(Locale.ROOT, "%.0f", exhaustEff * 100),
                 new TextComponentTranslation(p + (exhaust.polluting() ? "polluting" : "clean"))));
-        l.add(new TextComponentTranslation(p + "oil", String.format(Locale.ROOT, "%.0f", maintenance().oil() * 100)));
+        l.add(new TextComponentTranslation(p + "oil", String.format(Locale.ROOT, "%.0f", maintenance().oilWithLoop() * 100)));
         if (maintenance().broken() != null)
             l.add(new TextComponentTranslation(p + "broken", new TextComponentTranslation(maintenance().broken().item().getTranslationKey() + ".name")));
         String issue = issue();
@@ -808,7 +1089,7 @@ public class TileGensetController extends TileFormedPart implements ITickable {
             if (!type.radiatorCooled() && empty(cold)) return "no_water";
         }
         if (state == EngineState.IDLE && stateTicks > 100 && load < 0.02) return type.shaftOutput() ? "no_shaft_load" : "no_load";
-        return maintenance().oil() < 0.15 ? "low_oil" : null;
+        return maintenance().oilWithLoop() < 0.15 ? "low_oil" : null;
     }
 
     // ---- getters (GUI, sound, smoke, compat)
@@ -906,6 +1187,7 @@ public class TileGensetController extends TileFormedPart implements ITickable {
         tag.setInteger("redstone", redstoneMode.ordinal());
         tag.setInteger("throttle", throttle);
         tag.setBoolean("manual", manualOn);
+        if (gasSurplusOnly) tag.setBoolean("GasSurplusOnly", true);
         tag.setBoolean("powered", powered);
         tag.setBoolean("overheat", overheatLock);
         tag.setInteger("energy", energy);
@@ -914,6 +1196,10 @@ public class TileGensetController extends TileFormedPart implements ITickable {
         tag.setTag("cold", cold.writeToNBT(new NBTTagCompound()));
         tag.setTag("hot", hot.writeToNBT(new NBTTagCompound()));
         tag.setTag("heavy", heavy.writeToNBT(new NBTTagCompound()));
+        tag.setTag("gas", gas.writeToNBT(new NBTTagCompound()));
+        tag.setBoolean("gasOn", onGas);
+        tag.setBoolean("oilLoop", oilCirculating);
+        tag.setInteger("oilFlow", oilFlow);
         tag.setBoolean("heavyOn", onHeavy);
         tag.setBoolean("stoppedOnHeavy", stoppedOnHeavy);
         tag.setInteger("heavyTimer", heavyTimer);
@@ -955,6 +1241,7 @@ public class TileGensetController extends TileFormedPart implements ITickable {
         redstoneMode = RedstoneMode.byOrdinal(tag.hasKey("redstone") ? tag.getInteger("redstone") : 1);
         throttle = tag.hasKey("throttle") ? tag.getInteger("throttle") : -1;
         manualOn = tag.getBoolean("manual");
+        gasSurplusOnly = tag.getBoolean("GasSurplusOnly");
         powered = tag.getBoolean("powered");
         overheatLock = tag.getBoolean("overheat");
         energy = tag.getInteger("energy");
@@ -963,6 +1250,10 @@ public class TileGensetController extends TileFormedPart implements ITickable {
         if (tag.hasKey("cold")) cold.readFromNBT(tag.getCompoundTag("cold"));
         if (tag.hasKey("hot")) hot.readFromNBT(tag.getCompoundTag("hot"));
         if (tag.hasKey("heavy")) heavy.readFromNBT(tag.getCompoundTag("heavy"));
+        if (tag.hasKey("gas")) gas.readFromNBT(tag.getCompoundTag("gas"));
+        onGas = tag.getBoolean("gasOn");
+        oilCirculating = !tag.hasKey("oilLoop") || tag.getBoolean("oilLoop");
+        oilFlow = tag.getInteger("oilFlow");
         onHeavy = tag.getBoolean("heavyOn");
         stoppedOnHeavy = tag.getBoolean("stoppedOnHeavy");
         heavyTimer = tag.getInteger("heavyTimer");

@@ -30,7 +30,8 @@ public class TilePortableGenset extends TileMachine {
     public static final int TANK = 16000, BUFFER = 40000;
     private final FluidTank fuel = new FluidTank(TANK) {
         @Override
-        public boolean canFillFluidType(FluidStack s) { return s != null && s.getFluid() != null && Config.listed(Config.PORTABLE_FUELS, s.getFluid().getName()); }
+        public boolean canFillFluidType(FluidStack s) { return s != null && s.getFluid() != null && Config.listed(Config.PORTABLE_FUELS, s.getFluid().getName())
+                && com.jambonbeurre78.mdg.genset.FuelTable.allows(com.jambonbeurre78.mdg.genset.MachineType.Kind.PETROL, s); }
 
         @Override
         protected void onContentsChanged() { markDirty(); }
@@ -98,7 +99,8 @@ public class TilePortableGenset extends TileMachine {
         int fe = Config.PORTABLE_FE;
         running = false;
         if (enabled && fuel.getFluidAmount() > 0 && energy.getEnergyStored() + fe <= BUFFER) {
-            burnFrac += fe / (FuelEnergy.of(fuel.getFluid()) * Config.PORTABLE_EFFICIENCY);
+            burnFrac += fe / (FuelEnergy.of(fuel.getFluid()) * Config.PORTABLE_EFFICIENCY
+                    * com.jambonbeurre78.mdg.genset.FuelTable.efficiency(fuel.getFluid(), com.jambonbeurre78.mdg.genset.MachineType.Kind.PETROL));
             int whole = (int) burnFrac;
             if (whole > 0) {
                 burnFrac -= whole;
@@ -109,11 +111,8 @@ public class TilePortableGenset extends TileMachine {
             markDirty();
         }
         EnumFacing out = side(EnumFacing.EAST);
-        TileEntity te = world.getTileEntity(auxPos().offset(out));
-        if (te != null && te.hasCapability(CapabilityEnergy.ENERGY, out.getOpposite())) {
-            IEnergyStorage h = te.getCapability(CapabilityEnergy.ENERGY, out.getOpposite());
-            if (h != null) energy.use(h.receiveEnergy(energy.getEnergyStored(), false));
-        }
+        IEnergyStorage h = com.jambonbeurre78.mdg.compat.gt.GtEnergy.target(world, auxPos().offset(out), out.getOpposite());
+        if (h != null) energy.use(h.receiveEnergy(energy.getEnergyStored(), false));
     }
 
     @Override

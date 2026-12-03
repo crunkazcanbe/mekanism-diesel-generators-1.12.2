@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/alkylation/alkylation","particle":"mekanismdieselgenerators:block/alkylation/alkylation"},"elements":[{"name":"wash_b","from":[0,0,9],"to":[11,16,16],"faces":{"north":{"uv":[0.29688,3.65625,0.46875,3.90625],"texture":"#0"},"east":{"uv":[1.65625,3.65625,1.76562,3.90625],"texture":"#0"}}}]}

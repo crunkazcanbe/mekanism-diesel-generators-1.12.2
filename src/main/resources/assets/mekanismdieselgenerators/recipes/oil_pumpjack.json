@@ -1,0 +1,26 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PPP",
+  "XFX",
+  "PUP"
+ ],
+ "key": {
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "U": {
+   "item": "mekanismdieselgenerators:fuel_pump"
+  },
+  "X": {
+   "item": "mekanismdieselgenerators:engine_piston"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:oil_pumpjack"
+ }
+}

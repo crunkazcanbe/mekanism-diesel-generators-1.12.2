@@ -18,15 +18,23 @@
   "F": {
    "item": "mekanismdieselgenerators:genset_frame"
   },
-  "G": {
-   "item": "minecraft:glass_pane"
-  },
+  "G": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "paneGlass"
+   },
+   {
+    "type": "forge:ore_dict",
+    "ore": "paneGlass"
+   }
+  ],
   "P": {
    "type": "forge:ore_dict",
    "ore": "ingotSteel"
   },
   "R": {
-   "item": "minecraft:redstone"
+   "type": "forge:ore_dict",
+   "ore": "dustRedstone"
   }
  },
  "result": {

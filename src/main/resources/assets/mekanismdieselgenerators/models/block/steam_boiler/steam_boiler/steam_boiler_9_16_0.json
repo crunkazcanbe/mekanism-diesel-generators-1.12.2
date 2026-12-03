@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/steam_boiler/steam_boiler","particle":"mekanismdieselgenerators:block/steam_boiler/steam_boiler"},"elements":[{"name":"cn_5","from":[0,0,12],"to":[16,16,16],"faces":{"north":{"uv":[5.92969,2.57031,6.05469,2.69531],"texture":"#0"},"west":{"uv":[7.08594,2.57031,7.11719,2.69531],"texture":"#0"}}}]}

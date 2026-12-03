@@ -1,0 +1,29 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PHP",
+  "XFX",
+  "PUP"
+ ],
+ "key": {
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "H": {
+   "item": "minecraft:hopper"
+  },
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "U": {
+   "item": "mekanismdieselgenerators:fuel_pump"
+  },
+  "X": {
+   "item": "mekanismdieselgenerators:engine_piston"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:oil_press"
+ }
+}

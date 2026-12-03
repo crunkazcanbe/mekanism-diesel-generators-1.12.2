@@ -1,0 +1,29 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " R ",
+  "GMG",
+  " R "
+ ],
+ "key": {
+  "M": {
+   "item": "mekanismdieselgenerators:small_motor_1"
+  },
+  "G": {
+   "item": "mekanismdieselgenerators:generator_winding"
+  },
+  "R": {
+   "type": "forge:ore_dict",
+   "ore": "dustRedstone"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:small_generator_1"
+ }
+}

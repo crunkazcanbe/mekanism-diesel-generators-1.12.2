@@ -1,0 +1,14 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "CC"
+ ],
+ "key": {
+  "C": {
+   "item": "mekanismdieselgenerators:power_cable_aluminium_8x"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:power_cable_aluminium_16x"
+ }
+}

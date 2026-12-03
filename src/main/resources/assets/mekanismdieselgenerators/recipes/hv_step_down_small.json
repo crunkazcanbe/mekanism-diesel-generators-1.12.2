@@ -1,0 +1,34 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "SCS",
+  "CXC",
+  "SIS"
+ ],
+ "key": {
+  "C": {
+   "type": "forge:ore_dict",
+   "ore": "ingotCopper"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "blockIron"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "X": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitBasic"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ]
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:hv_step_down_small"
+ }
+}

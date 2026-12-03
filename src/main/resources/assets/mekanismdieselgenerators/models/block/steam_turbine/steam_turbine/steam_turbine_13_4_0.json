@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/steam_turbine/steam_turbine","particle":"mekanismdieselgenerators:block/steam_turbine/steam_turbine"},"elements":[{"name":"lp_1a","from":[0,0,14],"to":[16,10,16],"faces":{"north":{"uv":[2.875,6.82812,3.125,6.98438],"texture":"#0"},"up":{"uv":[7.71875,2.57812,7.96875,2.60938],"texture":"#0"}}}]}

@@ -6,9 +6,15 @@
   "PGP"
  ],
  "key": {
-  "G": {
-   "item": "minecraft:glass"
-  },
+  "G": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "blockGlass"
+   },
+   {
+    "item": "minecraft:glass"
+   }
+  ],
   "K": {
    "type": "forge:ore_dict",
    "ore": "blockSteel"

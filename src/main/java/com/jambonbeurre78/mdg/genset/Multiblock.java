@@ -26,16 +26,52 @@ import javax.annotation.Nullable;
 public final class Multiblock {
     /** biggest first, so a larger machine wins when a smaller one's pattern also fits inside it */
     private static final MachineType[] ORDER = {
-            MachineType.MARINE6, MachineType.TURBINE, MachineType.MOTOR, MachineType.MOTOR_M, MachineType.TDI, MachineType.GENSET,
+            MachineType.MARINE6, MachineType.W50, MachineType.MOTOR_XL, MachineType.PETROLUNIT, MachineType.STEAM_BOILER, MachineType.STEAM_TURBINE,
+            MachineType.STEAM_CONDENSER, MachineType.HYDROCRACKER, MachineType.GAS_PLANT, MachineType.ISOMERISATION, MachineType.ALKYLATION,
+            MachineType.TAIL_GAS_UNIT, MachineType.KEROSENE_HYDROTREATER, MachineType.AMINE_UNIT, MachineType.HYDROGEN_PLANT, MachineType.STEAM_PLANT,
+            MachineType.SULFUR_GRANULATOR, MachineType.SOUR_WATER_STRIPPER, MachineType.WASTE_WATER_TREATMENT, MachineType.LOADING_ARM,
+            MachineType.OFS_FRESH_WATER, MachineType.OFS_INJECTION_PUMP, MachineType.OFS_LIFT_PUMP, MachineType.OFS_DEAERATOR,
+            MachineType.OFS_HYDROCYCLONES, MachineType.OFS_COMPRESSOR_TRAIN, MachineType.OFS_GLYCOL, MachineType.OFS_KO_DRUM,
+            MachineType.OFS_MUD_SYSTEM, MachineType.OFS_DRAWWORKS, MachineType.OFS_MUD_PUMP, MachineType.OFS_TOPDRIVE, MachineType.OFS_BOP,
+            MachineType.OFS_ACCUMULATOR, MachineType.OFS_HP_SEPARATOR, MachineType.OFS_LP_SEPARATOR, MachineType.OFS_TEST_SEPARATOR,
+            MachineType.OFS_MANIFOLD, MachineType.OFS_CENTRIFUGE, MachineType.OFS_METERING, MachineType.OFS_PIG_LAUNCHER, MachineType.COLUMN,
+            MachineType.VACUUM_COLUMN, MachineType.FCC, MachineType.FLARE, MachineType.FURNACE, MachineType.COKER, MachineType.HYDROTREATER,
+            MachineType.REFORMER, MachineType.STORAGE_TANK, MachineType.RECYCLE_COMPRESSOR, MachineType.CLAUS, MachineType.BLENDING,
+            MachineType.FUEL_PURIFIER, MachineType.FUEL_BOOSTER, MachineType.LUBE_SEPARATOR, MachineType.VACUUM_PUMP, MachineType.SEPARATOR,
+            MachineType.RADIATOR, MachineType.OFS_XMAS_TREE,
+            MachineType.TURBINE, MachineType.MOTOR, MachineType.MOTOR_M, MachineType.TDI, MachineType.GENSET,
             MachineType.GENSET12, MachineType.PETROL8, MachineType.GENSET8, MachineType.GENSET6, MachineType.HELI,
             MachineType.COOLTOWER, MachineType.DIGESTER
     };
     private static final EnumFacing[] FACINGS = {EnumFacing.NORTH, EnumFacing.EAST, EnumFacing.SOUTH, EnumFacing.WEST};
     private static boolean busy;
+    /** set by the Create integration: the block a shaft unit's 'K' cell becomes (null without Create) */
+    @Nullable
+    public static java.util.function.BiFunction<MachineType, EnumFacing, IBlockState> driveEnd;
+
+    /** the state a cell of a machine is formed into */
+    public static IBlockState formedState(MachineType type, MachineData.Cell c, EnumFacing facing) {
+        if (c.symbol == 'K' && driveEnd != null && (type.shaftInput() || type.shaftOutput() || type.isMotor())) {
+            IBlockState d = driveEnd.apply(type, facing);
+            if (d != null) return d;
+        }
+        return ModBlocks.part(type, c.module).getDefaultState().withProperty(FormedPartBlock.FACING, facing);
+    }
 
     private Multiblock() {}
 
     public static boolean isBusy() { return busy; }
+
+    /** run r with disassembly switched off (world generation and site placement set parts directly) */
+    public static void quietly(Runnable r) {
+        boolean was = busy;
+        busy = true;
+        try {
+            r.run();
+        } finally {
+            busy = was;
+        }
+    }
 
     public static Rotation rotation(EnumFacing facing) {
         switch (facing) {
@@ -67,7 +103,7 @@ public final class Multiblock {
             MachineData data = MachineData.get(type);
             for (EnumFacing facing : FACINGS) {
                 for (MachineData.Cell anchor : data.cells) {
-                    if (anchor.symbol != symbol) continue;
+                    if (!ControllerCategory.accepts(anchor.symbol, symbol)) continue;
                     BlockPos origin = origin(clicked, facing, anchor.local);
                     if (matches(world, data, origin, facing)) {
                         form(world, data, origin, facing);
@@ -103,7 +139,7 @@ public final class Multiblock {
                 if (!world.isAirBlock(p)) return false;
             } else {
                 Block b = world.getBlockState(p).getBlock();
-                if (!(b instanceof ConstructionBlock) || ((ConstructionBlock) b).symbol != c.symbol) return false;
+                if (!(b instanceof ConstructionBlock) || !ControllerCategory.accepts(c.symbol, ((ConstructionBlock) b).symbol)) return false;
             }
         }
         return true;
@@ -113,8 +149,7 @@ public final class Multiblock {
         busy = true;
         try {
             for (MachineData.Cell c : data.cells) {
-                FormedPartBlock part = ModBlocks.part(data.type, c.module);
-                IBlockState st = part.getDefaultState().withProperty(FormedPartBlock.FACING, facing);
+                IBlockState st = formedState(data.type, c, facing);
                 TileFormedPart.PENDING.set(c.index);
                 try {
                     world.setBlockState(toWorld(origin, facing, c.local), st, 3);
@@ -141,9 +176,13 @@ public final class Multiblock {
     /** a formed part at removedPos (cell index, facing) was broken: put every other cell back to its construction block */
     public static void disassemble(World world, BlockPos removedPos, FormedPartBlock block, EnumFacing facing, int cellIndex) {
         if (busy || world.isRemote) return;
-        MachineData data = MachineData.get(block.type);
-        MachineData.Cell removed = data.cell(block.module.name(), cellIndex);
-        if (removed == null) return;
+        MachineData.Cell removed = MachineData.get(block.type).cell(block.module.name(), cellIndex);
+        if (removed != null) disassembleAround(world, removedPos, block.type, facing, removed);
+    }
+
+    public static void disassembleAround(World world, BlockPos removedPos, MachineType type, EnumFacing facing, MachineData.Cell removed) {
+        if (busy || world.isRemote) return;
+        MachineData data = MachineData.get(type);
         BlockPos origin = origin(removedPos, facing, removed.local);
         BlockPos ctrl = toWorld(origin, facing, data.controller);
         net.minecraft.tileentity.TileEntity cte = world.getTileEntity(ctrl);
@@ -157,6 +196,11 @@ public final class Multiblock {
                 BlockPos p = toWorld(origin, facing, c.local);
                 if (p.equals(removedPos) || !world.isBlockLoaded(p)) continue;
                 IBlockState s = world.getBlockState(p);
+                if (c.symbol == 'K' && driveEnd != null && s.getBlock() != Blocks.AIR && !(s.getBlock() instanceof FormedPartBlock)
+                        && s.getBlock().getRegistryName() != null && s.getBlock().getRegistryName().getPath().equals(data.type.id() + "_drive_end")) {
+                    world.setBlockState(p, ModBlocks.construction('K').getDefaultState(), 3);
+                    continue;
+                }
                 if (!(s.getBlock() instanceof FormedPartBlock)) continue;
                 FormedPartBlock fp = (FormedPartBlock) s.getBlock();
                 if (fp.type != data.type || !fp.module.name().equals(c.module) || s.getValue(FormedPartBlock.FACING) != facing

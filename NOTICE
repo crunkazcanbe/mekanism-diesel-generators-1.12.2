@@ -18,5 +18,6 @@ THIRD_PARTY_NOTICES.md.
 ----
 1.12.2 port (Minecraft 1.12.2 / Forge / Mekanism CE Unofficial) by crunkazcanbe, 2026.
 Based on Mekanism Diesel Generators by JambonBeurre78.
-Every source file of this port was rewritten or modified from the original 1.20.1 version; each carries a
-"Modified for the 1.12.2 port" notice (Apache-2.0 section 4(b)).
+Every source file of this port was rewritten or modified from the original 1.20.1 (1.4.1) and 1.21.1 (1.5.0) versions;
+each carries a "Modified for the 1.12.2 port" or "New in the 1.12.2 port" notice (Apache-2.0 section 4(b)). The
+resources (models, textures, sounds, structure tiles, layouts) are converted from the upstream 1.5.0 jar.

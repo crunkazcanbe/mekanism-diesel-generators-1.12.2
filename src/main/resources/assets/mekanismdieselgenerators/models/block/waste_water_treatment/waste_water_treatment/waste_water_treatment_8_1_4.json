@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/waste_water_treatment/waste_water_treatment","particle":"mekanismdieselgenerators:block/waste_water_treatment/waste_water_treatment"},"elements":[{"name":"tank_b","from":[0,0,10],"to":[6,16,16],"faces":{"north":{"uv":[0.03125,9.375,0.21875,9.875],"texture":"#0"},"east":{"uv":[6.53125,9.375,6.71875,9.875],"texture":"#0"}}}]}

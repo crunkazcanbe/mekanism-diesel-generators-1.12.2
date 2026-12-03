@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/kerosene_hydrotreater/kerosene_hydrotreater","particle":"mekanismdieselgenerators:block/kerosene_hydrotreater/kerosene_hydrotreater"},"elements":[{"name":"roof","from":[0,12,0],"to":[16,16,16],"faces":{"up":{"uv":[11.3125,7.0,11.8125,7.5],"texture":"#0"},"down":{"uv":[12.8125,5.75,13.3125,6.25],"texture":"#0"}}}]}

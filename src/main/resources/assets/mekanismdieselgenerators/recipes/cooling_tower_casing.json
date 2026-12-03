@@ -10,15 +10,10 @@
    "item": "minecraft:concrete",
    "data": 8
   },
-  "I": [
-   {
-    "type": "forge:ore_dict",
-    "ore": "ingotIron"
-   },
-   {
-    "item": "minecraft:iron_ingot"
-   }
-  ]
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  }
  },
  "result": {
   "item": "mekanismdieselgenerators:cooling_tower_casing",

@@ -1,0 +1,30 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "HIH",
+  "SBS",
+  "SXS"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:iron_bars"
+  },
+  "H": {
+   "item": "mekanismdieselgenerators:hv_hang"
+  },
+  "I": {
+   "item": "mekanismdieselgenerators:hv_pin"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "X": {
+   "type": "forge:ore_dict",
+   "ore": "blockIron"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:hv_pylon_kit_medium"
+ }
+}

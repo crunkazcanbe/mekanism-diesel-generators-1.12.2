@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/fcc/fcc","particle":"mekanismdieselgenerators:block/fcc/fcc"},"elements":[{"name":"drum_a","from":[0,0,9],"to":[16,16,16],"faces":{"north":{"uv":[6.32812,1.01562,6.57812,1.26562],"texture":"#0"}}}]}

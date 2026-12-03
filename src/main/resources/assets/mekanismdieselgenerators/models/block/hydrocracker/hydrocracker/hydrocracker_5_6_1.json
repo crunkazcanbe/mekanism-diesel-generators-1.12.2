@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/hydrocracker/hydrocracker","particle":"mekanismdieselgenerators:block/hydrocracker/hydrocracker"},"elements":[{"name":"sep_shell_b","from":[0,0,9],"to":[15,16,16],"faces":{"north":{"uv":[1.79688,7.39062,2.03125,7.64062],"texture":"#0"},"east":{"uv":[3.65625,7.39062,3.76562,7.64062],"texture":"#0"}}}]}

@@ -9,15 +9,10 @@
   "F": {
    "item": "mekanismdieselgenerators:genset_frame"
   },
-  "I": [
-   {
-    "type": "forge:ore_dict",
-    "ore": "ingotIron"
-   },
-   {
-    "item": "minecraft:iron_ingot"
-   }
-  ],
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
   "P": {
    "type": "forge:ore_dict",
    "ore": "ingotSteel"

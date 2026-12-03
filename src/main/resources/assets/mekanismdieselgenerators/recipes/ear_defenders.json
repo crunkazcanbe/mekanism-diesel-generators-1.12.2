@@ -6,23 +6,24 @@
   "Y Y"
  ],
  "key": {
-  "I": [
-   {
-    "type": "forge:ore_dict",
-    "ore": "ingotIron"
-   },
-   {
-    "item": "minecraft:iron_ingot"
-   }
-  ],
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
   "W": {
    "type": "forge:ore_dict",
    "ore": "wool"
   },
-  "Y": {
-   "item": "minecraft:dye",
-   "data": 11
-  }
+  "Y": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "dyeYellow"
+   },
+   {
+    "item": "minecraft:dye",
+    "data": 11
+   }
+  ]
  },
  "result": {
   "item": "mekanismdieselgenerators:ear_defenders"

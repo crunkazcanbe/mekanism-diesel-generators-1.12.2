@@ -1,0 +1,35 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PTP",
+  "CFC",
+  "PKP"
+ ],
+ "key": {
+  "C": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitAdvanced"
+   },
+   {
+    "item": "minecraft:comparator"
+   }
+  ],
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "K": {
+   "item": "minecraft:furnace"
+  },
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "T": {
+   "item": "mekanismdieselgenerators:fuel_tank_block"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:refinery"
+ }
+}

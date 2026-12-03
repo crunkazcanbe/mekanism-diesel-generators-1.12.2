@@ -1,0 +1,26 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PGP"
+ ],
+ "key": {
+  "G": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "paneGlass"
+   },
+   {
+    "type": "forge:ore_dict",
+    "ore": "paneGlass"
+   }
+  ],
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotCopper"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:tiny_copper_fluid_pipe",
+  "count": 6
+ }
+}

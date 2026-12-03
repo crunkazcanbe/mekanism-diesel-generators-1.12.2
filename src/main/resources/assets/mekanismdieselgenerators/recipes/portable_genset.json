@@ -16,16 +16,10 @@
   "U": {
    "item": "mekanismdieselgenerators:fuel_pump"
   },
-  "W": [
-   {
-    "type": "forge:ore_dict",
-    "ore": "ingotCopper"
-   },
-   {
-    "type": "forge:ore_dict",
-    "ore": "ingotCopper"
-   }
-  ],
+  "W": {
+   "type": "forge:ore_dict",
+   "ore": "ingotCopper"
+  },
   "X": {
    "item": "mekanismdieselgenerators:engine_piston"
   }

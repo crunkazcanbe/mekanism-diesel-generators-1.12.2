@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-1.20.1 -> 1.12.2 resource converter for the Mekanism Diesel Generators port.
+1.21.1 (upstream 1.5.0; 1.20.1 for 1.4.1) -> 1.12.2 resource converter for the Mekanism Diesel Generators port.
 (Modified for the 1.12.2 port; based on Mekanism Diesel Generators by JambonBeurre78, Apache-2.0.)
 
 Reads the extracted original resources (~/mc-mods/research/mdg-src/resources) and writes 1.12 resources into
@@ -19,7 +19,7 @@ Skips: advancements, loot tables, ponder, GuideME guides, structures, tags (beco
 import json, os, re, shutil, sys
 from pathlib import Path
 
-SRC = Path.home() / 'mc-mods/research/mdg-src/resources'
+SRC = Path.home() / 'mc-mods/research/mdg-1.5.0/jar'   # extracted upstream 1.5.0 jar (was mdg-src/resources for 1.4.1)
 DST = Path(__file__).resolve().parent.parent / 'src/main/resources'
 MOD = 'mekanismdieselgenerators'
 A_SRC, A_DST = SRC / 'assets' / MOD, DST / 'assets' / MOD
@@ -44,11 +44,15 @@ def fix_model_ref(m):
         m = m[len('block/'):]
     return m
 
-def convert_blockstate(o):
+def convert_blockstate(o, name=''):
     if 'variants' in o:
         out = {}
         for k, v in o['variants'].items():
             key = 'normal' if k == '' else k
+            if 'skin=' in key and name.startswith('motor'):   # 1.12.2 port: multiblock motor skins not ported, the default (skin 0) only
+                parts = key.split(',')
+                if 'skin=0' not in parts: continue
+                key = ','.join(x for x in parts if x != 'skin=0')
             vs = v if isinstance(v, list) else [v]
             nv = []
             for e in vs:
@@ -91,6 +95,13 @@ def convert_ingredient(i):
         return [convert_ingredient(x) for x in i]
     if 'tag' in i:
         t = i['tag']
+        if t.startswith('c:'): t = 'forge:' + t[2:]
+        m = re.match(r'forge:dyes/([a-z_]+)$', t)
+        if m: return {'type': 'forge:ore_dict', 'ore': 'dye' + ''.join(w.capitalize() for w in m.group(1).split('_'))}
+        if t == 'forge:ingots/andesite_alloy': return {'item': 'create:andesite_alloy'}
+        if t == 'forge:buckets/empty': return {'item': 'minecraft:bucket'}
+        if t == 'forge:glass_blocks': return {'type': 'forge:ore_dict', 'ore': 'blockGlass'}
+        if t == 'forge:stones': return {'type': 'forge:ore_dict', 'ore': 'stone'}
         if t == 'minecraft:coals':
             return {'item': 'minecraft:coal', 'data': 32767}
         if t == 'forge:fuels/bio':
@@ -114,9 +125,12 @@ def convert_ingredient(i):
     return i
 
 def convert_recipe(o):
+    if 'neoforge:conditions' in o: o['conditions'] = o.pop('neoforge:conditions')
+    if isinstance(o.get('result'), dict) and 'id' in o['result']: o['result']['item'] = o['result'].pop('id')
     for c in o.get('conditions', []):
-        if c.get('type') == 'forge:mod_loaded' and c.get('modid') in ('create', 'guideme', 'emi', 'ponder'):
-            return None
+        if c.get('type') == 'neoforge:mod_loaded': c['type'] = 'forge:mod_loaded'
+        if c.get('type') == 'forge:mod_loaded' and c.get('modid') in ('guideme', 'emi', 'ponder'):
+            return None     # create recipes stay: our optional Create integration (1.12 forge:mod_loaded condition)
     t = o.get('type')
     r = {}
     if o.get('conditions'):
@@ -148,7 +162,16 @@ def lang_key(k):
     if m: return f'fluid.{MOD}.{m.group(2)}'
     return k
 
+# results the 1.12.2 port does not register (yet): their recipes would only log errors
+UNPORTED = {'guide', 'tank_valve', 'tank_controller', 'petrol_v6_engine', 'petrol_i4t_engine', 'petrol_i4_engine', 'mechanic_workbench',
+            'jerrycan', 'item_filter', 'item_blower', 'fuel_dispenser', 'control_desk', 'shaft_coupling', 'shaft_pump',
+            'inline_pump', 'end_suction_pump'}
+
 def main():
+    keep = A_DST / 'textures' / 'blocks'
+    stash = Path('/tmp/mdg_keep_blocks')
+    if stash.exists(): shutil.rmtree(stash)
+    if keep.exists(): shutil.copytree(keep, stash)
     if DST.joinpath('assets').exists():
         shutil.rmtree(DST / 'assets')
     # models
@@ -175,7 +198,7 @@ def main():
         bump('textures')
     # blockstates
     for p in (A_SRC / 'blockstates').glob('*.json'):
-        o = convert_blockstate(json.load(open(p)))
+        o = convert_blockstate(json.load(open(p)), p.name)
         q = A_DST / 'blockstates' / p.name
         q.parent.mkdir(parents=True, exist_ok=True)
         json.dump(o, open(q, 'w'), separators=(',', ':'))
@@ -198,7 +221,10 @@ def main():
         bump('lang_keys', len(lines))
     # recipes
     (A_DST / 'recipes').mkdir(parents=True, exist_ok=True)
-    for p in (SRC / 'data' / MOD / 'recipes').rglob('*.json'):
+    rdir = SRC / 'data' / MOD / ('recipe' if (SRC / 'data' / MOD / 'recipe').exists() else 'recipes')
+    for p in rdir.rglob('*.json'):
+        if re.match(r'(ingot|nugget|raw|block)_(raw_)?(tin|aluminum|platinum)', p.stem) or p.stem in UNPORTED:
+            bump('recipes_skipped_ores'); continue      # no ores of our own on 1.12: the pack has tin/aluminium/platinum
         r = convert_recipe(json.load(open(p)))
         if r is None:
             bump('recipes_dropped'); continue
@@ -212,6 +238,30 @@ def main():
             if d.exists(): shutil.rmtree(d)
             shutil.copytree(s, d)
             bump(sub, sum(1 for _ in d.glob('*.json')))
+    # every data dir the code reads from the classpath (layouts, refinery/offshore data, HV + structure templates)
+    for sub in ('refinery', 'offshore', 'hv_templates', 'structure', 'hill_plant', 'mdg_engines'):
+        s_ = SRC / 'data' / MOD / sub
+        if s_.exists():
+            d = DST / 'data' / MOD / sub
+            if d.exists(): shutil.rmtree(d)
+            shutil.copytree(s_, d)
+            bump(sub, sum(1 for _ in d.rglob('*') if _.is_file()))
+    if stash.exists(): shutil.copytree(stash, keep, dirs_exist_ok=True)
+    # our own 1.12-only assets (fluid ripple textures, invisible light source, ...) live in tools/extra_assets
+    extra = Path(__file__).resolve().parent / 'extra_assets'
+    if extra.exists(): shutil.copytree(extra, A_DST, dirs_exist_ok=True)
+    for p_ in (Path(__file__).resolve().parent / 'extra_lang').glob('*.lang'):
+        with open(A_DST / 'lang' / p_.name, 'a') as f: f.write(p_.read_text())
+    # 1.12.2 port: one shared lazily-baking model for every formed part (LazyCellModel) + the textures it needs stitched
+    json.dump({'variants': {'normal': {'model': MOD + ':empty'}, 'connectors': {'model': MOD + ':empty'}}}, open(A_DST / 'blockstates' / 'formed_cells.json', 'w'))
+    tex = set()
+    for p in (A_DST / 'models' / 'block').rglob('*.json'):
+        for v in (json.load(open(p)).get('textures') or {}).values():
+            if isinstance(v, str) and not v.startswith('#'):
+                v = v if ':' in v else 'minecraft:' + v
+                if v.startswith(MOD + ':') and (A_DST / 'textures' / (v.split(':', 1)[1] + '.png')).exists(): tex.add(v)
+    open(A_DST / 'formed_textures.txt', 'w').write('\n'.join(sorted(tex)) + '\n')
+    bump('stitched_textures', len(tex))
     print(json.dumps(stats, indent=1))
 
 if __name__ == '__main__':

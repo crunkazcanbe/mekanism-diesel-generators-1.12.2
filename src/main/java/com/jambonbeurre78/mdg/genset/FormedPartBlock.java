@@ -47,17 +47,20 @@ import java.util.Random;
  */
 public class FormedPartBlock extends Block implements com.jambonbeurre78.mdg.exhaust.ExhaustConnectable {
     public static final PropertyDirection FACING = PropertyDirection.create("facing", EnumFacing.Plane.HORIZONTAL);
-    private static final ThreadLocal<PropertyInteger> PREPARING = new ThreadLocal<>();
+    /** the cell index, for the model only (extended state; 1.12.2 port: a listed 0..N property would blow up the state tables) */
+    public static final net.minecraftforge.common.property.IUnlistedProperty<Integer> CELL = new net.minecraftforge.common.property.IUnlistedProperty<Integer>() {
+        @Override public String getName() { return "cell"; }
+        @Override public boolean isValid(Integer v) { return v != null; }
+        @Override public Class<Integer> getType() { return Integer.class; }
+        @Override public String valueToString(Integer v) { return String.valueOf(v); }
+    };
     public final MachineType type;
     public final MachineType.ModuleDef module;
-    private final PropertyInteger cell;
 
     public FormedPartBlock(MachineType type, MachineType.ModuleDef module) {
-        super(prepare(module));
-        PREPARING.remove();
+        super(Material.IRON);
         this.type = type;
         this.module = module;
-        this.cell = (PropertyInteger) this.blockState.getProperty("cell");
         String name = type.id() + "_" + module.name();
         setRegistryName(MDG.MODID, name);
         setTranslationKey(MDG.MODID + "." + name);
@@ -66,20 +69,14 @@ public class FormedPartBlock extends Block implements com.jambonbeurre78.mdg.exh
         setSoundType(SoundType.METAL);
         setHarvestLevel("pickaxe", 1);
         setLightOpacity(0);
-        setDefaultState(this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH).withProperty(this.cell, 0));
-    }
-
-    private static Material prepare(MachineType.ModuleDef module) {
-        PREPARING.set(PropertyInteger.create("cell", 0, Math.max(1, module.cellCount() - 1)));
-        return Material.IRON;
+        setDefaultState(this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH));
     }
 
     @Override
     protected BlockStateContainer createBlockState() {
-        return new BlockStateContainer(this, PREPARING.get(), FACING);
+        return new net.minecraftforge.common.property.ExtendedBlockState(this, new net.minecraft.block.properties.IProperty[]{FACING},
+                new net.minecraftforge.common.property.IUnlistedProperty[]{CELL});
     }
-
-    public PropertyInteger cellProperty() { return this.cell; }
 
     // ---- state: facing in meta, cell from the tile
 
@@ -90,9 +87,9 @@ public class FormedPartBlock extends Block implements com.jambonbeurre78.mdg.exh
     public int getMetaFromState(IBlockState state) { return state.getValue(FACING).getHorizontalIndex(); }
 
     @Override
-    public IBlockState getActualState(IBlockState state, IBlockAccess world, BlockPos pos) {
-        int c = cellIndex(world, pos);
-        return c < 0 ? state : state.withProperty(this.cell, Math.min(c, this.module.cellCount() - 1));
+    public IBlockState getExtendedState(IBlockState state, IBlockAccess world, BlockPos pos) {
+        return state instanceof net.minecraftforge.common.property.IExtendedBlockState
+                ? ((net.minecraftforge.common.property.IExtendedBlockState) state).withProperty(CELL, cellIndex(world, pos)) : state;
     }
 
     /** the cell index at pos, or -1 if its tile is not there (yet) */
@@ -124,7 +121,8 @@ public class FormedPartBlock extends Block implements com.jambonbeurre78.mdg.exh
         MachineData data = MachineData.get(this.type);
         MachineData.Cell c = pending == null ? null : data.cell(this.module.name(), pending);
         if (c != null && c.local.equals(data.controller))
-            return this.type.isProcess() ? new TileProcessController(this.type) : new TileGensetController(this.type);
+            return this.type.refineryUnit() || this.type == MachineType.SEPARATOR ? new com.jambonbeurre78.mdg.process.TileRefineryUnit(this.type)
+                    : this.type.isProcess() ? new TileProcessController(this.type) : new TileGensetController(this.type);
         return new TileFormedPart();
     }
 
@@ -140,6 +138,26 @@ public class FormedPartBlock extends Block implements com.jambonbeurre78.mdg.exh
 
     @Override
     public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing side, float hx, float hy, float hz) {
+        if (this.type.refineryUnit() || this.type == MachineType.SEPARATOR) {
+            BlockPos cp = controllerPos(world, pos, state);
+            TileEntity te = cp == null ? null : world.getTileEntity(cp);
+            if (!(te instanceof com.jambonbeurre78.mdg.process.TileRefineryUnit)) return false;
+            com.jambonbeurre78.mdg.process.TileRefineryUnit ru = (com.jambonbeurre78.mdg.process.TileRefineryUnit) te;
+            ItemStack held = player.getHeldItem(hand);
+            if (!held.isEmpty() && FluidUtil.getFluidHandler(held) != null) {
+                if (!world.isRemote) {
+                    for (int i = 0; i < MachineData.get(this.type).ports.size(); i++) {
+                        net.minecraftforge.fluids.capability.IFluidHandler h = ru.fluidPort(i);
+                        if (h != null && FluidUtil.interactWithFluidHandler(player, hand, h)) break;
+                    }
+                }
+                return true;
+            }
+            if (world.isRemote) return true;
+            if (player.isSneaking()) for (ITextComponent line : ru.statusLines()) player.sendMessage(line);
+            else player.openGui(com.jambonbeurre78.mdg.MDG.instance, com.jambonbeurre78.mdg.GuiHandler.UNIT, world, cp.getX(), cp.getY(), cp.getZ());
+            return true;
+        }
         if (this.type.isProcess()) {
             BlockPos cp = controllerPos(world, pos, state);
             TileEntity te = cp == null ? null : world.getTileEntity(cp);
@@ -147,7 +165,7 @@ public class FormedPartBlock extends Block implements com.jambonbeurre78.mdg.exh
             TileProcessController pc = (TileProcessController) te;
             ItemStack held = player.getHeldItem(hand);
             if (!held.isEmpty() && FluidUtil.getFluidHandler(held) != null) {
-                if (!world.isRemote) FluidUtil.interactWithFluidHandler(player, hand, this.type == MachineType.DIGESTER ? pc.fluidIn : pc.hotIn);
+                if (!world.isRemote) FluidUtil.interactWithFluidHandler(player, hand, this.type == MachineType.DIGESTER ? pc.fluidIn : this.type.isMotor() ? pc.coldIn : pc.hotIn);
                 return true;
             }
             if (!held.isEmpty() && this.type == MachineType.DIGESTER && TileProcessController.compostChance(held) > 0) {
@@ -203,7 +221,7 @@ public class FormedPartBlock extends Block implements com.jambonbeurre78.mdg.exh
     @Override
     public int getComparatorInputOverride(IBlockState state, World world, BlockPos pos) {
         MachineData.Cell c = cellAt(world, pos);
-        if (c == null || c.symbol != 'P') return 0;
+        if (c == null || !ControllerCategory.isController(c.symbol)) return 0;
         TileGensetController be = controller(world, pos, state);
         return be == null ? 0 : be.comparatorLevel();
     }

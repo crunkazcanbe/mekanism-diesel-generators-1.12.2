@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/fcc/fcc","particle":"mekanismdieselgenerators:block/fcc/fcc"},"elements":[{"name":"plate","from":[0,0,0],"to":[16,4,16],"faces":{"up":{"uv":[6.71875,4.76562,6.96875,5.01562],"texture":"#0"},"down":{"uv":[7.0,4.79688,7.25,5.04688],"texture":"#0"}}}]}

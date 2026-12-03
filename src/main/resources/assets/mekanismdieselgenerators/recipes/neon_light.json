@@ -1,0 +1,36 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "III",
+  "GLG"
+ ],
+ "key": {
+  "G": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "paneGlass"
+   },
+   {
+    "type": "forge:ore_dict",
+    "ore": "paneGlass"
+   }
+  ],
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
+  "L": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "dustGlowstone"
+   },
+   {
+    "item": "minecraft:glowstone_dust"
+   }
+  ]
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:neon_light",
+  "count": 4
+ }
+}

@@ -6,22 +6,23 @@
   "PDP"
  ],
  "key": {
-  "D": {
-   "item": "minecraft:dye",
-   "data": 1
-  },
+  "D": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "dyeRed"
+   },
+   {
+    "item": "minecraft:dye",
+    "data": 1
+   }
+  ],
   "F": {
    "item": "mekanismdieselgenerators:genset_frame"
   },
-  "P": [
-   {
-    "type": "forge:ore_dict",
-    "ore": "ingotIron"
-   },
-   {
-    "item": "minecraft:iron_ingot"
-   }
-  ],
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
   "R": {
    "item": "mekanismdieselgenerators:connecting_rod"
   },

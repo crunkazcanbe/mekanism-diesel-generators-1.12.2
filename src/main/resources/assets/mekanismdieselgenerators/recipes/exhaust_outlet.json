@@ -1,0 +1,20 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " P",
+  "XP",
+  " P"
+ ],
+ "key": {
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "X": {
+   "item": "mekanismdieselgenerators:exhaust_pipe"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:exhaust_outlet"
+ }
+}

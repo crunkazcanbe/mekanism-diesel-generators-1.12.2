@@ -6,9 +6,14 @@
   " M "
  ],
  "key": {
-  "B": {
-   "item": "minecraft:bucket"
-  },
+  "B": [
+   {
+    "item": "minecraft:bucket"
+   },
+   {
+    "item": "minecraft:bucket"
+   }
+  ],
   "C": [
    {
     "type": "forge:ore_dict",

@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/steam_plant/steam_plant","particle":"mekanismdieselgenerators:block/steam_plant/steam_plant"},"elements":[{"name":"blr0_windbox","from":[0,0,4],"to":[16,4,16],"faces":{"north":{"uv":[14.23438,7.04688,14.48438,7.10938],"texture":"#0"},"up":{"uv":[11.35938,9.67188,11.60938,9.85938],"texture":"#0"}}}]}

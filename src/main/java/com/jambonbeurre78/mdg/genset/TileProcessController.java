@@ -63,14 +63,38 @@ public class TileProcessController extends TileFormedPart implements ITickable {
     public final net.minecraftforge.energy.IEnergyStorage energyIn = energy;
     public final IItemHandler itemPort = items;
     public final IFluidHandler fluidIn = TileMachine.oneWay(water, true, false), gasOut = TileMachine.oneWay(gas, false, true),
-            hotIn = TileMachine.oneWay(hot, true, false), coldOut = TileMachine.oneWay(cold, false, true);
+            hotIn = TileMachine.oneWay(hot, true, false), coldOut = TileMachine.oneWay(cold, false, true),
+            coldIn = TileMachine.oneWay(cold, true, false), hotOut = TileMachine.oneWay(hot, false, true);
+    // three-phase motors (Create drive end, see compat/create/MotorDriveTile)
+    private int motorFe, motorAge = 1000;
+    private float motorRpm, motorStress, motorCap, windingC = 25, coolerShare = 1;
+    private boolean motorStalled, tripped, rsStop;
     private double pending, gasFrac, rateNow;
     private int feedTimer, viewers, syncTimer;
     private boolean working, powered;
+    /** cooling tower: make-up water replaces what evaporates (generated sites, upstream setMakeUp) */
+    private boolean makeUp;
+
+    public void setMakeUp(boolean on) {
+        makeUp = on;
+        markDirty();
+    }
 
     public TileProcessController() {}
 
-    public TileProcessController(MachineType type) { this.type = type; }
+    public TileProcessController(MachineType type) {
+        this.type = type;
+        sizeBattery();
+    }
+
+    private void sizeBattery() {
+        if (type != null && type.isMotor()) energy.resize(Math.max(ENERGY_CAP, motorMaxFe(type) * 20));
+    }
+
+    /** FE/t at full load: 75 kW (medium), 370 kW, 5 MW (synchronous); upstream defaults */
+    public static int motorMaxFe(MachineType t) { return t == MachineType.MOTOR_M ? 3511 : t == MachineType.MOTOR_XL ? 234057 : 17320; }
+
+    public static double motorEfficiency(MachineType t) { return t == MachineType.MOTOR_M ? 0.954 : t == MachineType.MOTOR_XL ? 0.975 : 0.953; }
 
     private FluidTank tank(int cap, @Nullable Fluid only) {
         return new FluidTank(cap) {
@@ -151,7 +175,8 @@ public class TileProcessController extends TileFormedPart implements ITickable {
     public void update() {
         if (world.isRemote) return;
         boolean wasWorking = working;
-        if (type() == MachineType.DIGESTER) tickDigester();
+        if (type().isMotor()) tickMotor();
+        else if (type() == MachineType.DIGESTER) tickDigester();
         else tickTower();
         if (wasWorking != working || ++syncTimer >= (viewers > 0 ? 4 : 40)) sync();
     }
@@ -196,11 +221,88 @@ public class TileProcessController extends TileFormedPart implements ITickable {
         rateNow = move;
         if (move > 0) {
             hot.drain(move, true);
-            cold.fill(new FluidStack(FluidRegistry.WATER, (int) Math.round(move * (1 - Config.TOWER_EVAPORATION))), true);
+            cold.fill(new FluidStack(FluidRegistry.WATER, makeUp ? move : (int) Math.round(move * (1 - Config.TOWER_EVAPORATION))), true);
             if (powered) energy.use(fe);
         }
         push(MachineData.PortKind.COLD, cold, max * 2);
     }
+
+    // ---- motors
+
+    /** FE for the drive end this tick (0 when tripped or stopped by redstone) */
+    public int drawMotorEnergy(int want) {
+        if (tripped || rsStop) return 0;
+        int n = Math.min(Math.min(want, motorMaxFe(type()) * 5), energy.getEnergyStored());
+        if (n > 0) energy.use(n);
+        return n;
+    }
+
+    public boolean motorEnabled() { return !tripped && !rsStop; }
+
+    public void motorReport(int fe, float rpm, float stress, float cap, boolean stalled) {
+        motorFe = fe;
+        motorRpm = rpm;
+        motorStress = stress;
+        motorCap = cap;
+        motorStalled = stalled && fe > 0;
+        motorAge = 0;
+    }
+
+    private void tickMotor() {
+        MachineType t = type();
+        if (world.getTotalWorldTime() % 10 == 0) {
+            BlockPos o = origin();
+            boolean p = false;
+            if (o != null) {
+                EnumFacing f = world.getBlockState(pos).getValue(FormedPartBlock.FACING);
+                for (MachineData.Cell c : MachineData.get(t).cells) if (world.isBlockPowered(Multiblock.toWorld(o, f, c.local))) { p = true; break; }
+            }
+            rsStop = p;
+        }
+        if (++motorAge > 40) motorReport(0, 0, 0, 0, false);
+        float i = motorStalled ? 5 : (float) motorFe / motorMaxFe(t);
+        float cooling = 1 + 2 * Math.min(1, Math.abs(motorRpm) / 256);
+        if (t == MachineType.MOTOR_XL) cooling *= coolXl(i);
+        windingC += 0.035416666f * i * i - 4.1666668e-4f * (windingC - 25) * cooling;
+        if (!tripped && windingC >= 155) {
+            tripped = true;
+            world.playSound(null, pos, net.minecraft.init.SoundEvents.BLOCK_LEVER_CLICK, net.minecraft.util.SoundCategory.BLOCKS, 1, 0.6f);
+        } else if (tripped && windingC < 100) tripped = false;          // 1.12.2: the protection resets itself once cool
+        working = motorFe > 0;
+        powered = energy.getEnergyStored() > 0;
+        rateNow = motorFe;
+    }
+
+    /** synchronous motor: cooling water through the winding (cold in, hot out); short of water it runs hotter */
+    private float coolXl(float load) {
+        boolean turning = Math.abs(motorRpm) > 1 || motorStalled;
+        int want = turning ? (int) Math.ceil(200 * Math.max(0.1f, Math.min(1, load))) : 0;
+        int move = Math.min(want, Math.min(cold.getFluidAmount(), hot.getCapacity() - hot.getFluidAmount()));
+        if (move > 0) {
+            cold.drain(move, true);
+            hot.fill(new FluidStack(ModFluids.HOT_WATER, move), true);
+        }
+        push(MachineData.PortKind.HOT, hot, Math.max(want, 1000) * 2);
+        coolerShare = want == 0 ? 1 : (float) move / want;
+        return 0.2f + 0.8f * coolerShare;
+    }
+
+    /** /mdg fuel: a full battery (and cooling water) */
+    public void demoFill() {
+        energy.set(energy.getMaxEnergyStored());
+        cold.fill(new FluidStack(FluidRegistry.WATER, cold.getCapacity()), true);
+        markDirty();
+    }
+
+    public int motorFe() { return motorFe; }
+    public float motorRpm() { return motorRpm; }
+    public float motorStress() { return motorStress; }
+    public float motorCapacity() { return motorCap; }
+    public float windingC() { return windingC; }
+    public boolean tripped() { return tripped; }
+    public boolean stalled() { return motorStalled; }
+    public boolean redstoneStop() { return rsStop; }
+    public float coolerShare() { return coolerShare; }
 
     // ---- GUI / status
 
@@ -233,6 +335,9 @@ public class TileProcessController extends TileFormedPart implements ITickable {
 
     public List<ITextComponent> statusLines() {
         String k = "gui.mekanismdieselgenerators.process.";
+        if (type().isMotor())
+            return Collections.singletonList(new TextComponentTranslation(k + "motor.status", motorFe, Math.round(motorRpm), Math.round(motorStress),
+                    Math.round(motorCap), energy.getEnergyStored()));
         if (type() == MachineType.DIGESTER)
             return Collections.singletonList(new TextComponentTranslation(k + "digester.status", feedStack().getCount(), water.getFluidAmount(), (int) pending,
                     gas.getFluidAmount(), energy.getEnergyStored()));
@@ -257,11 +362,23 @@ public class TileProcessController extends TileFormedPart implements ITickable {
         tag.setTag("Gas", gas.writeToNBT(new NBTTagCompound()));
         tag.setTag("Hot", hot.writeToNBT(new NBTTagCompound()));
         tag.setTag("Cold", cold.writeToNBT(new NBTTagCompound()));
+        if (makeUp) tag.setBoolean("MakeUp", true);
         tag.setDouble("Pending", pending);
         tag.setDouble("GasFrac", gasFrac);
         tag.setBoolean("Working", working);
         tag.setBoolean("Powered", powered);
         tag.setDouble("Rate", rateNow);
+        if (type().isMotor()) {
+            tag.setInteger("MotorFe", motorFe);
+            tag.setFloat("MotorRpm", motorRpm);
+            tag.setFloat("MotorStress", motorStress);
+            tag.setFloat("MotorCap", motorCap);
+            tag.setFloat("Winding", windingC);
+            tag.setFloat("Cooler", coolerShare);
+            tag.setBoolean("Tripped", tripped);
+            tag.setBoolean("Stalled", motorStalled);
+            tag.setBoolean("RsStop", rsStop);
+        }
         return tag;
     }
 
@@ -270,16 +387,27 @@ public class TileProcessController extends TileFormedPart implements ITickable {
         super.readFromNBT(tag);
         MachineType t = MachineType.byId(tag.getString("machine"));
         if (t != null) type = t;
+        sizeBattery();
         energy.set(tag.getInteger("Energy"));
         if (tag.hasKey("Items")) items.deserializeNBT(tag.getCompoundTag("Items"));
         water.readFromNBT(tag.getCompoundTag("Water"));
         gas.readFromNBT(tag.getCompoundTag("Gas"));
         hot.readFromNBT(tag.getCompoundTag("Hot"));
         cold.readFromNBT(tag.getCompoundTag("Cold"));
+        makeUp = tag.getBoolean("MakeUp");
         pending = tag.getDouble("Pending");
         gasFrac = tag.getDouble("GasFrac");
         working = tag.getBoolean("Working");
         powered = tag.getBoolean("Powered");
         rateNow = tag.getDouble("Rate");
+        motorFe = tag.getInteger("MotorFe");
+        motorRpm = tag.getFloat("MotorRpm");
+        motorStress = tag.getFloat("MotorStress");
+        motorCap = tag.getFloat("MotorCap");
+        windingC = tag.hasKey("Winding") ? tag.getFloat("Winding") : 25;
+        coolerShare = tag.hasKey("Cooler") ? tag.getFloat("Cooler") : 1;
+        tripped = tag.getBoolean("Tripped");
+        motorStalled = tag.getBoolean("Stalled");
+        rsStop = tag.getBoolean("RsStop");
     }
 }

@@ -1,0 +1,30 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "II ",
+  "ILG",
+  "II "
+ ],
+ "key": {
+  "G": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "paneGlass"
+   },
+   {
+    "type": "forge:ore_dict",
+    "ore": "paneGlass"
+   }
+  ],
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
+  "L": {
+   "item": "minecraft:glowstone"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:floodlight"
+ }
+}

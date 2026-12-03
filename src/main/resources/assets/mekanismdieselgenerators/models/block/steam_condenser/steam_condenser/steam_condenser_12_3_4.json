@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/steam_condenser/steam_condenser","particle":"mekanismdieselgenerators:block/steam_condenser/steam_condenser"},"elements":[{"name":"ring_e_0","from":[12,0,0],"to":[16,16,16],"faces":{"west":{"uv":[0.82812,4.625,1.07812,4.875],"texture":"#0"},"east":{"uv":[1.73438,4.625,1.98438,4.875],"texture":"#0"}}}]}

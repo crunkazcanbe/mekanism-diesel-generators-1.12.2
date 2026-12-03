@@ -1819,7 +1819,7 @@
    1,
    4,
    2,
-   "P",
+   "6",
    "motor",
    112,
    true
@@ -2271,6 +2271,7 @@
   4,
   2
  ],
+ "category": "motor",
  "outlet": null,
  "ports": [
   {

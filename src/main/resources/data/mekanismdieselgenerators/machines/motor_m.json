@@ -505,7 +505,7 @@
    0,
    3,
    1,
-   "P",
+   "6",
    "motor_m",
    19,
    true
@@ -570,6 +570,7 @@
   3,
   1
  ],
+ "category": "motor",
  "outlet": null,
  "ports": [
   {

@@ -1,0 +1,26 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "KMK"
+ ],
+ "key": {
+  "K": [
+   {
+    "item": "minecraft:dye",
+    "data": 0
+   },
+   {
+    "item": "minecraft:wool",
+    "data": 15
+   }
+  ],
+  "M": {
+   "type": "forge:ore_dict",
+   "ore": "ingotCopper"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:power_cable_copper_1x",
+  "count": 3
+ }
+}

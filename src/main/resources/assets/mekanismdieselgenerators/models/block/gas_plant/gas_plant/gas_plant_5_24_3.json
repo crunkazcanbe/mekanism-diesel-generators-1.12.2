@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/gas_plant/gas_plant","particle":"mekanismdieselgenerators:block/gas_plant/gas_plant"},"elements":[{"name":"lpg","from":[0,0,12],"to":[16,2,16],"faces":{"north":{"uv":[12.14844,4.65625,12.27344,4.67188],"texture":"#0"},"up":{"uv":[12.86719,4.65625,12.99219,4.6875],"texture":"#0"}}}]}

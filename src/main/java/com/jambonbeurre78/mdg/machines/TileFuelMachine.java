@@ -164,6 +164,31 @@ public class TileFuelMachine extends TileFuelPart implements ITickable {
 
     // ---- getters
 
+    /** /mdg fuel: a full battery, every input tank full of its first known fluid, the item input stocked (testing) */
+    public void demoFill() {
+        FuelSpec s = spec();
+        energy.set(energy.getMaxEnergyStored());
+        for (int i = 0; i < s.fluidIns.size() && i < ins.size(); i++)
+            for (String n : s.fluidIns.get(i).accepted) {
+                net.minecraftforge.fluids.Fluid f = net.minecraftforge.fluids.FluidRegistry.getFluid(n);
+                if (f != null) {
+                    ins.get(i).fill(new FluidStack(f, ins.get(i).getCapacity()), true);
+                    break;
+                }
+            }
+        if (s.itemIn != null && items.getStackInSlot(0).isEmpty())
+            for (String a : s.itemIn.accepted) {
+                net.minecraft.item.Item it = a.startsWith("ore:") ? null : net.minecraft.item.Item.getByNameOrId(a);
+                if (a.startsWith("ore:") && !net.minecraftforge.oredict.OreDictionary.getOres(a.substring(4)).isEmpty())
+                    it = net.minecraftforge.oredict.OreDictionary.getOres(a.substring(4)).get(0).getItem();
+                if (it != null) {
+                    items.setStackInSlot(0, new ItemStack(it, 64));
+                    break;
+                }
+            }
+        markDirty();
+    }
+
     public List<FluidTank> inputs() { spec(); return ins; }
     public List<FluidTank> outputs() { spec(); return outs; }
     public ItemStackHandler itemHandler() { spec(); return items; }

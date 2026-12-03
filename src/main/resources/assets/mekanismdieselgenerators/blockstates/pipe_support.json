@@ -1,0 +1,1 @@
+{"variants":{"base=true,lattice=false":{"model":"mekanismdieselgenerators:deco/pipe_support_base"},"base=false,lattice=false":{"model":"mekanismdieselgenerators:deco/pipe_support"},"base=true,lattice=true":{"model":"mekanismdieselgenerators:deco/pipe_support_lattice_base"},"base=false,lattice=true":{"model":"mekanismdieselgenerators:deco/pipe_support_lattice"}}}

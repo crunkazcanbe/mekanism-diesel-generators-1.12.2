@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/fuel_purifier/fuel_purifier","particle":"mekanismdieselgenerators:block/fuel_purifier/fuel_purifier"},"elements":[{"name":"run_x","from":[0,0,0],"to":[16,5,5],"faces":{"south":{"uv":[8.1875,12.3125,9.1875,12.625],"texture":"#0"},"up":{"uv":[10.3125,12.375,11.3125,12.6875],"texture":"#0"}}}]}

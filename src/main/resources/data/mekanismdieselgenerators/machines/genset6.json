@@ -673,7 +673,7 @@
    1,
    2,
    7,
-   "P",
+   "1",
    "generator6",
    11,
    true
@@ -693,6 +693,7 @@
   2,
   7
  ],
+ "category": "power",
  "outlet": [
   1,
   2,

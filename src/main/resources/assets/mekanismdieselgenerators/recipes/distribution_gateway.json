@@ -1,0 +1,40 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "SGS",
+  "CXC",
+  "SSS"
+ ],
+ "key": {
+  "C": {
+   "type": "forge:ore_dict",
+   "ore": "ingotCopper"
+  },
+  "G": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "paneGlass"
+   },
+   {
+    "type": "forge:ore_dict",
+    "ore": "paneGlass"
+   }
+  ],
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "X": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitAdvanced"
+   },
+   {
+    "item": "minecraft:comparator"
+   }
+  ]
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:distribution_gateway"
+ }
+}

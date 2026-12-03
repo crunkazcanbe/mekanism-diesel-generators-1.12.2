@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/furnace/furnace","particle":"mekanismdieselgenerators:block/furnace/furnace"},"elements":[{"name":"convection","from":[0,0,12],"to":[4,16,16],"faces":{"north":{"uv":[5.71875,5.71875,5.84375,6.21875],"texture":"#0"},"east":{"uv":[12.78125,5.71875,12.90625,6.21875],"texture":"#0"}}}]}

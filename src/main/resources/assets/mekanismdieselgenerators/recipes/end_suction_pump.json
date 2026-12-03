@@ -1,0 +1,29 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " P ",
+  "PMP",
+  " S "
+ ],
+ "key": {
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "M": {
+   "item": "create:mechanical_pump"
+  },
+  "S": {
+   "item": "create:shaft"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:end_suction_pump"
+ }
+}

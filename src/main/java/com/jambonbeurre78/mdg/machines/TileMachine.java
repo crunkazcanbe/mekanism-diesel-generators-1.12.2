@@ -78,9 +78,7 @@ public abstract class TileMachine extends TileEntity implements ITickable {
 
     protected int pushEnergy(int available, EnumFacing worldSide) {
         if (available <= 0) return 0;
-        TileEntity te = world.getTileEntity(pos.offset(worldSide));
-        if (te == null || !te.hasCapability(CapabilityEnergy.ENERGY, worldSide.getOpposite())) return 0;
-        IEnergyStorage h = te.getCapability(CapabilityEnergy.ENERGY, worldSide.getOpposite());
+        IEnergyStorage h = com.jambonbeurre78.mdg.compat.gt.GtEnergy.target(world, pos.offset(worldSide), worldSide.getOpposite());
         return h == null ? 0 : h.receiveEnergy(available, false);
     }
 
@@ -103,6 +101,11 @@ public abstract class TileMachine extends TileEntity implements ITickable {
         public void use(int fe) { energy = Math.max(0, energy - fe); }
 
         public void set(int fe) { energy = Math.max(0, Math.min(capacity, fe)); }
+
+        public void resize(int cap) {
+            capacity = maxReceive = cap;
+            energy = Math.min(energy, cap);
+        }
     }
 
     /** a tank seen from outside as fill-only or drain-only */

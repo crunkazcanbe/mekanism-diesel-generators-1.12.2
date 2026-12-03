@@ -19,18 +19,13 @@
    "item": "mekanismdieselgenerators:genset_frame"
   },
   "R": {
-   "item": "minecraft:redstone_block"
+   "type": "forge:ore_dict",
+   "ore": "blockRedstone"
   },
-  "W": [
-   {
-    "type": "forge:ore_dict",
-    "ore": "ingotCopper"
-   },
-   {
-    "type": "forge:ore_dict",
-    "ore": "ingotCopper"
-   }
-  ]
+  "W": {
+   "type": "forge:ore_dict",
+   "ore": "ingotCopper"
+  }
  },
  "result": {
   "item": "mekanismdieselgenerators:port_fe"

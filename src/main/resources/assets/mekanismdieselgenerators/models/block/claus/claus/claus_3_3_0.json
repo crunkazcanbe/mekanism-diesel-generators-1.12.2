@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/claus/claus","particle":"mekanismdieselgenerators:block/claus/claus"},"elements":[{"name":"cv0shell_b","from":[13,0,15],"to":[16,16,16],"faces":{"north":{"uv":[14.4375,0.125,14.53125,0.625],"texture":"#0"},"west":{"uv":[12.75,0.125,12.78125,0.625],"texture":"#0"}}}]}

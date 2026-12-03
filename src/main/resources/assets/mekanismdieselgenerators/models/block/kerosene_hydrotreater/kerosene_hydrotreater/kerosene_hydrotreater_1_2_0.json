@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/kerosene_hydrotreater/kerosene_hydrotreater","particle":"mekanismdieselgenerators:block/kerosene_hydrotreater/kerosene_hydrotreater"},"elements":[{"name":"box","from":[0,0,2],"to":[16,16,16],"faces":{"north":{"uv":[2.65625,8.65625,3.15625,9.15625],"texture":"#0"}}}]}

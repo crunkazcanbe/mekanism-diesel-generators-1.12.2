@@ -1,0 +1,38 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "KCK",
+  "BFB",
+  "KCK"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:bucket"
+  },
+  "C": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitAdvanced"
+   },
+   {
+    "item": "minecraft:comparator"
+   }
+  ],
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "K": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotCopper"
+   },
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotCopper"
+   }
+  ]
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:heat_exchanger"
+ }
+}

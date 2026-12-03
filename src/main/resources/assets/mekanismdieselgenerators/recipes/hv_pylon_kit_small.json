@@ -1,0 +1,24 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "SIS",
+  "SSS",
+  "PSP"
+ ],
+ "key": {
+  "I": {
+   "item": "mekanismdieselgenerators:hv_pin"
+  },
+  "P": {
+   "item": "minecraft:stone",
+   "data": 6
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:hv_pylon_kit_small"
+ }
+}

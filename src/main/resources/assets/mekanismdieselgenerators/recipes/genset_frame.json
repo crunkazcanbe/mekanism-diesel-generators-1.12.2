@@ -6,15 +6,10 @@
   "SPS"
  ],
  "key": {
-  "P": [
-   {
-    "type": "forge:ore_dict",
-    "ore": "ingotIron"
-   },
-   {
-    "item": "minecraft:iron_ingot"
-   }
-  ],
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
   "S": {
    "type": "forge:ore_dict",
    "ore": "ingotSteel"

@@ -737,6 +737,60 @@
    }
   ]
  },
+ "motor.sync.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.run_loop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_sync_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "motor.sync.start_8": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_sync_start_8",
+    "stream": false
+   }
+  ]
+ },
+ "motor.sync.start_13": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_sync_start_13",
+    "stream": false
+   }
+  ]
+ },
+ "motor.sync.start_20": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_sync_start_20",
+    "stream": false
+   }
+  ]
+ },
+ "motor.sync.stop_16": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_sync_stop_16",
+    "stream": false
+   }
+  ]
+ },
+ "motor.sync.stop_10": {
+  "subtitle": "subtitles.mekanismdieselgenerators.motor.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:motor/motor_sync_stop_10",
+    "stream": false
+   }
+  ]
+ },
  "fuel.refinery.start": {
   "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.start",
   "sounds": [
@@ -868,6 +922,222 @@
   "sounds": [
    {
     "name": "mekanismdieselgenerators:fuel/oil_pumpjack_stop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.centrifuge.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/centrifuge_start",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.centrifuge.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.run",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/centrifuge_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.centrifuge.stop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/centrifuge_stop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.burner.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/burner_start",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.burner.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.run",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/burner_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.burner.stop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/burner_stop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.process.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/process_start",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.process.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.run",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/process_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.process.stop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/process_stop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.fan.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/fan_start",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.fan.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.run",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/fan_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.fan.stop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/fan_stop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.compressor.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/compressor_start",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.compressor.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.run",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/compressor_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.compressor.stop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/compressor_stop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.flare.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/flare_start",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.flare.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.run",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/flare_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.flare.stop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/flare_stop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.drill.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/drill_start",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.drill.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.run",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/drill_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.drill.stop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/drill_stop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.pump.start": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.start",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/pump_start",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.pump.run_loop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.run",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/pump_run_loop",
+    "stream": false
+   }
+  ]
+ },
+ "refinery.pump.stop": {
+  "subtitle": "subtitles.mekanismdieselgenerators.fuel_machine.stop",
+  "sounds": [
+   {
+    "name": "mekanismdieselgenerators:refinery/pump_stop",
     "stream": false
    }
   ]

@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/vacuum_column/vacuum_column","particle":"mekanismdieselgenerators:block/vacuum_column/vacuum_column"},"elements":[{"name":"top_b","from":[11,0,0],"to":[16,16,5],"faces":{"south":{"uv":[3.39062,3.8125,3.46875,4.0625],"texture":"#0"},"west":{"uv":[4.15625,3.8125,4.23438,4.0625],"texture":"#0"}}}]}

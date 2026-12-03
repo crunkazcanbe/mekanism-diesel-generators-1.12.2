@@ -9,16 +9,10 @@
   "B": {
    "item": "minecraft:iron_bars"
   },
-  "C": [
-   {
-    "type": "forge:ore_dict",
-    "ore": "ingotCopper"
-   },
-   {
-    "type": "forge:ore_dict",
-    "ore": "ingotCopper"
-   }
-  ],
+  "C": {
+   "type": "forge:ore_dict",
+   "ore": "ingotCopper"
+  },
   "F": {
    "item": "mekanismdieselgenerators:genset_frame"
   },

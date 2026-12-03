@@ -1,0 +1,29 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PGP",
+  "MPM",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "M": {
+   "item": "mekanismdieselgenerators:small_motor_1"
+  },
+  "G": {
+   "item": "mekanismdieselgenerators:generator_winding"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:small_motor_2"
+ }
+}

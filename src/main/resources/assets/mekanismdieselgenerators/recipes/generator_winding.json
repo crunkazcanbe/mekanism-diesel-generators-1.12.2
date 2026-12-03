@@ -18,16 +18,10 @@
   "F": {
    "item": "mekanismdieselgenerators:genset_frame"
   },
-  "W": [
-   {
-    "type": "forge:ore_dict",
-    "ore": "ingotCopper"
-   },
-   {
-    "type": "forge:ore_dict",
-    "ore": "ingotCopper"
-   }
-  ]
+  "W": {
+   "type": "forge:ore_dict",
+   "ore": "ingotCopper"
+  }
  },
  "result": {
   "item": "mekanismdieselgenerators:generator_winding",

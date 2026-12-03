@@ -1,0 +1,24 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PD"
+ ],
+ "key": {
+  "D": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "dyeGreen"
+   },
+   {
+    "item": "minecraft:dye",
+    "data": 2
+   }
+  ],
+  "P": {
+   "item": "mekanismdieselgenerators:control_panel"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:controller_power"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " I ",
+  "BLB",
+  " B "
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:iron_bars"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
+  "L": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "dustGlowstone"
+   },
+   {
+    "item": "minecraft:glowstone_dust"
+   }
+  ]
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:cage_lamp",
+  "count": 2
+ }
+}

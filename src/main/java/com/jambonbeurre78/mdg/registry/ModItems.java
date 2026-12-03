@@ -17,6 +17,7 @@ import java.util.List;
 public final class ModItems {
     /** every item that needs an inventory model */
     public static final List<Item> ALL = new ArrayList<>();
+    public static Item HV_WIRE;
     public static Item BLUEPRINT, EAR_DEFENDERS, WRENCH, ENGINE_PISTON, CONNECTING_ROD, FUEL_PUMP, WATER_PUMP, ENGINE_OIL, PRESS_CAKE;
 
     private ModItems() {}
@@ -40,6 +41,17 @@ public final class ModItems {
         for (com.jambonbeurre78.mdg.machines.BlockFuelMachine b : ModBlocks.FUEL_MACHINES) ALL.add(new com.jambonbeurre78.mdg.machines.BlockFuelMachine.ItemFuelMachine(b));
         for (net.minecraft.block.Block b : ModBlocks.WITH_ITEMS) ALL.add(new ItemBlock(b).setRegistryName(b.getRegistryName()));
         for (ConstructionBlock b : ModBlocks.constructionBlocks()) ALL.add(new ItemBlock(b).setRegistryName(b.getRegistryName()));
+        ALL.add(HV_WIRE = new com.jambonbeurre78.mdg.hv.HvWireItem());
+        for (String n : new String[]{"petroleum_coke", "sulfur", "sulfur_granules", "oily_sludge"}) ALL.add(simple(n, 64));
+        ALL.add(new com.jambonbeurre78.mdg.hv.HvConnectorItem(ModBlocks.HV_CONNECTOR, "hv_pin", com.jambonbeurre78.mdg.hv.HvConnectorBlock.Kind.PIN));
+        ALL.add(new com.jambonbeurre78.mdg.hv.HvConnectorItem(ModBlocks.HV_CONNECTOR, "hv_hang", com.jambonbeurre78.mdg.hv.HvConnectorBlock.Kind.HANG_BOT));
+        ALL.add(new com.jambonbeurre78.mdg.hv.HvConnectorItem(ModBlocks.HV_CONNECTOR, "hv_earth", com.jambonbeurre78.mdg.hv.HvConnectorBlock.Kind.EARTH));
+        String[][] kits = {{"hv_pylon_kit_small", "small_distribution_pole", "-1", "0"}, {"hv_pylon_kit_medium", "medium_lattice_tower", "-1", "0"},
+                {"hv_pylon_kit_large", "large_hv_tower", "-1", "1"}, {"hv_pylon_kit_xl", "xl_hv_tower", "-1", "1"},
+                {"hv_transformer_kit_up_small", "step_up_transformer", "1", "0"}, {"hv_transformer_kit_up_large", "step_up_transformer", "1", "1"},
+                {"hv_transformer_kit_down_small", "step_down_transformer", "0", "0"}, {"hv_transformer_kit_down_large", "step_down_transformer", "0", "1"}};
+        for (String[] k : kits) ALL.add(new com.jambonbeurre78.mdg.hv.HvKitItem(k[0], k[1], Integer.parseInt(k[2]), k[3].equals("1")));
+        if (net.minecraftforge.fml.common.Loader.isModLoaded("create")) com.jambonbeurre78.mdg.compat.create.CreateCompat.registerItems(ALL);
         ALL.forEach(e.getRegistry()::register);
     }
 }

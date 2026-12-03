@@ -1,0 +1,41 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PGP",
+  "CFC",
+  "PUP"
+ ],
+ "key": {
+  "C": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "circuitBasic"
+   },
+   {
+    "item": "minecraft:redstone"
+   }
+  ],
+  "F": {
+   "item": "mekanismdieselgenerators:genset_frame"
+  },
+  "G": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "blockGlass"
+   },
+   {
+    "item": "minecraft:glass"
+   }
+  ],
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "U": {
+   "item": "mekanismdieselgenerators:fuel_pump"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:biodiesel_reactor"
+ }
+}

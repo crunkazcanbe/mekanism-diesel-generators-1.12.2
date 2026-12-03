@@ -1,0 +1,14 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "TT"
+ ],
+ "key": {
+  "T": {
+   "item": "mekanismdieselgenerators:normal_copper_fluid_pipe"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:large_copper_fluid_pipe"
+ }
+}

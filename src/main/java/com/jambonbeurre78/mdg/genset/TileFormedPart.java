@@ -78,7 +78,10 @@ public class TileFormedPart extends TileEntity implements li.cil.oc.api.network.
 
     /** the controller tile of this port cell, if the side is the port's outer face; kindOut gets the port kind */
     @Nullable
-    private TileEntity portController(@Nullable EnumFacing side, MachineData.PortKind[] kindOut) {
+    private TileEntity portController(@Nullable EnumFacing side, MachineData.PortKind[] kindOut) { return portController(side, kindOut, null); }
+
+    @Nullable
+    private TileEntity portController(@Nullable EnumFacing side, MachineData.PortKind[] kindOut, @Nullable int[] indexOut) {
         if (side == null || this.world == null) return null;
         IBlockState s = this.world.getBlockState(this.pos);
         if (!(s.getBlock() instanceof FormedPartBlock)) return null;
@@ -92,6 +95,7 @@ public class TileFormedPart extends TileEntity implements li.cil.oc.api.network.
         BlockPos ctrl = Multiblock.toWorld(Multiblock.origin(this.pos, facing, c.local), facing, data.controller);
         if (!this.world.isBlockLoaded(ctrl)) return null;
         kindOut[0] = p.kind;
+        if (indexOut != null) indexOut[0] = data.ports.indexOf(p);
         return this.world.getTileEntity(ctrl);
     }
 
@@ -100,7 +104,19 @@ public class TileFormedPart extends TileEntity implements li.cil.oc.api.network.
         if (cap != CapabilityEnergy.ENERGY && cap != CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY
                 && cap != net.minecraftforge.items.CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) return null;
         MachineData.PortKind[] kind = new MachineData.PortKind[1];
-        TileEntity te = portController(side, kind);
+        int[] index = {-1};
+        TileEntity te = portController(side, kind, index);
+        if (te == null && cap == CapabilityEnergy.ENERGY) te = refineryEnergyCell();
+        if (te instanceof com.jambonbeurre78.mdg.process.TileRefineryUnit) {
+            com.jambonbeurre78.mdg.process.TileRefineryUnit ru = (com.jambonbeurre78.mdg.process.TileRefineryUnit) te;
+            if (cap == CapabilityEnergy.ENERGY) {
+                if (kind[0] == MachineData.PortKind.FE) return ru.unit().feOutput() > 0 ? ru.energyOut : null;
+                return ru.takesEnergy() ? ru.energyIn : null;
+            }
+            if (index[0] < 0) return null;
+            if (cap == net.minecraftforge.items.CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) return ru.itemPort(index[0]);
+            return ru.fluidPort(index[0]);
+        }
         if (te instanceof TileGensetController) {
             TileGensetController be = (TileGensetController) te;
             if (cap == CapabilityEnergy.ENERGY) return kind[0] == MachineData.PortKind.FE ? be.energyPort : null;
@@ -110,6 +126,10 @@ public class TileFormedPart extends TileEntity implements li.cil.oc.api.network.
                 case COLD: return be.coldPort;
                 case FUEL: return be.fuelPort;
                 case OIL: return be.oilPort;
+                case HFO: return be.heavyPort;
+                case NG: return be.gasPort;
+                case AIR: return be.airPort;
+                case OILOUT: return be.oilOutPort;
                 default: return null;
             }
         }
@@ -120,12 +140,27 @@ public class TileFormedPart extends TileEntity implements li.cil.oc.api.network.
             switch (kind[0]) {
                 case FLUID: return pc.fluidIn;
                 case GASOUT: return pc.gasOut;
-                case HOT: return pc.hotIn;
-                case COLD: return pc.coldOut;
+                case HOT: return pc.type().isMotor() ? pc.hotOut : pc.hotIn;
+                case COLD: return pc.type().isMotor() ? pc.coldIn : pc.coldOut;
                 default: return null;
             }
         }
         return null;
+    }
+
+    /** a refinery unit takes FE on any of its cells (1.12.2 port: shaft units run on FE without Create) */
+    @Nullable
+    private TileEntity refineryEnergyCell() {
+        if (this.world == null) return null;
+        IBlockState s = this.world.getBlockState(this.pos);
+        if (!(s.getBlock() instanceof FormedPartBlock)) return null;
+        FormedPartBlock b = (FormedPartBlock) s.getBlock();
+        if (!b.type.refineryUnit() && b.type != MachineType.SEPARATOR) return null;
+        MachineData.Cell c = MachineData.get(b.type).cell(b.module.name(), this.cell);
+        if (c == null || c.airCell()) return null;      // 1.12.2 port: any solid cell takes FE (shaft units run on FE without Create)
+        EnumFacing facing = s.getValue(FormedPartBlock.FACING);
+        BlockPos ctrl = Multiblock.toWorld(Multiblock.origin(this.pos, facing, c.local), facing, MachineData.get(b.type).controller);
+        return this.world.isBlockLoaded(ctrl) ? this.world.getTileEntity(ctrl) : null;
     }
 
     @Override
@@ -150,8 +185,14 @@ public class TileFormedPart extends TileEntity implements li.cil.oc.api.network.
 
     // ---- OpenComputers: an adapter next to any part of a genset reads and runs it (the original's ComputerCraft peripheral)
 
+    /**
+     * 1.12.2 port: only a genset's controller is a component (null = no OpenComputers node). Every part of every
+     * multiblock was one: OC built huge networks out of a generated site's thousands of parts on chunk load (10-50 s
+     * server freezes in a pack with OpenComputers). Put the adapter against the controller block.
+     */
     @Override
-    public String getComponentName() { return "mdg_genset"; }
+    @Nullable
+    public String getComponentName() { return this instanceof TileGensetController ? "mdg_genset" : null; }
 
     @Nullable
     private TileGensetController genset() {

@@ -1,0 +1,40 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "IBI",
+  "GLG",
+  "III"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:iron_bars"
+  },
+  "G": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "paneGlass"
+   },
+   {
+    "type": "forge:ore_dict",
+    "ore": "paneGlass"
+   }
+  ],
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
+  "L": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "dustGlowstone"
+   },
+   {
+    "item": "minecraft:glowstone_dust"
+   }
+  ]
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:bulkhead_light",
+  "count": 2
+ }
+}

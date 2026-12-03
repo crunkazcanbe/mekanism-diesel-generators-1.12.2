@@ -50,6 +50,17 @@ public final class ClientHooks {
         if (state instanceof LoopSound) ((LoopSound) state).stopNow();
     }
 
+    /** a refinery unit's start / run loop / stop (upstream MachineHum) */
+    public static Object machineHum(net.minecraft.tileentity.TileEntity be, @Nullable Object state, String base, boolean working) {
+        MachineHum h = state instanceof MachineHum ? (MachineHum) state : new MachineHum(base, 0.7f);
+        h.tick(new net.minecraft.util.math.Vec3d(be.getPos()).add(0.5, 1.5, 0.5), working);
+        return h;
+    }
+
+    public static void stopHum(@Nullable Object state) {
+        if (state instanceof MachineHum) ((MachineHum) state).stop();
+    }
+
     public static void stopEngineSound(@Nullable Object controller) {
         if (controller instanceof GensetSoundController) ((GensetSoundController) controller).stopAll();
     }

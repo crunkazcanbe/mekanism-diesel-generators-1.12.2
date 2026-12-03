@@ -6,15 +6,10 @@
   " I "
  ],
  "key": {
-  "I": [
-   {
-    "type": "forge:ore_dict",
-    "ore": "ingotIron"
-   },
-   {
-    "item": "minecraft:iron_ingot"
-   }
-  ],
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
   "S": [
    {
     "item": "mekanism:biofuel"

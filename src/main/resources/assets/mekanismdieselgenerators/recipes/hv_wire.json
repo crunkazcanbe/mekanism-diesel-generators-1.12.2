@@ -1,0 +1,32 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " K ",
+  "ASA",
+  " K "
+ ],
+ "key": {
+  "A": {
+   "type": "forge:ore_dict",
+   "ore": "ingotAluminum"
+  },
+  "K": [
+   {
+    "item": "minecraft:dye",
+    "data": 0
+   },
+   {
+    "item": "minecraft:wool",
+    "data": 15
+   }
+  ],
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:hv_wire",
+  "count": 4
+ }
+}

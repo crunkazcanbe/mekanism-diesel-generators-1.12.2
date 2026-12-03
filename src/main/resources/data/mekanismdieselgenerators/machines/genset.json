@@ -619,7 +619,7 @@
    5,
    0,
    11,
-   "P",
+   "1",
    "control_cabinet",
    0,
    true
@@ -3942,6 +3942,7 @@
   0,
   11
  ],
+ "category": "power",
  "outlet": [
   2,
   6,

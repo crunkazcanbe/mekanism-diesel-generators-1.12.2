@@ -1,0 +1,14 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "TT"
+ ],
+ "key": {
+  "T": {
+   "item": "mekanismdieselgenerators:small_iron_fluid_pipe"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:normal_iron_fluid_pipe"
+ }
+}

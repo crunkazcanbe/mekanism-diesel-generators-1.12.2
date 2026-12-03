@@ -1,0 +1,1 @@
+{"textures":{"0":"mekanismdieselgenerators:block/tail_gas_unit/tail_gas_unit","particle":"mekanismdieselgenerators:block/tail_gas_unit/tail_gas_unit"},"elements":[{"name":"box","from":[2,0,8],"to":[16,16,16],"faces":{"north":{"uv":[7.65625,3.35938,7.875,3.60938],"texture":"#0"},"west":{"uv":[6.46875,3.35938,6.59375,3.60938],"texture":"#0"}}}]}

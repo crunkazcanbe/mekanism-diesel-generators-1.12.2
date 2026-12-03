@@ -1,0 +1,27 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "HHH",
+  "STS",
+  "PPP"
+ ],
+ "key": {
+  "H": {
+   "item": "mekanismdieselgenerators:hv_pin"
+  },
+  "P": {
+   "item": "minecraft:stone",
+   "data": 0
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "ingotSteel"
+  },
+  "T": {
+   "item": "mekanismdieselgenerators:hv_step_up_large"
+  }
+ },
+ "result": {
+  "item": "mekanismdieselgenerators:hv_transformer_kit_up_large"
+ }
+}

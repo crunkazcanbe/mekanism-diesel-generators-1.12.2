@@ -12,8 +12,8 @@ import org.apache.logging.log4j.Logger;
  * Based on Mekanism Diesel Generators by JambonBeurre78 (Apache-2.0). Modified for the 1.12.2 port: rewritten for
  * Minecraft 1.12.2 / Forge / Mekanism CE Unofficial.
  */
-@Mod(modid = MDG.MODID, name = "Mekanism Diesel Generators", version = "1.4.1-1.12.2", acceptedMinecraftVersions = "[1.12.2]",
-        dependencies = "after:mekanism;after:mekanismgenerators;after:jei;after:theoneprobe;after:opencomputers")
+@Mod(modid = MDG.MODID, name = "Mekanism Diesel Generators", version = "1.5.0-1.12.2", acceptedMinecraftVersions = "[1.12.2]",
+        dependencies = "after:mekanism;after:mekanismgenerators;after:jei;after:theoneprobe;after:opencomputers;after:create")
 public class MDG {
     public static final String MODID = "mekanismdieselgenerators";
     public static final Logger LOG = LogManager.getLogger("MDG");
@@ -32,6 +32,7 @@ public class MDG {
     public void pre(FMLPreInitializationEvent e) {
         Config.load(new java.io.File(e.getModConfigurationDirectory(), MODID + ".cfg"));
         com.jambonbeurre78.mdg.registry.ModFluids.register();
+        com.jambonbeurre78.mdg.net.ModNetwork.init();
         proxy.pre(e);
     }
 
@@ -41,8 +42,15 @@ public class MDG {
     }
 
     @Mod.EventHandler
+    public void serverStopped(net.minecraftforge.fml.common.event.FMLServerStoppedEvent e) {
+        com.jambonbeurre78.mdg.hv.HvLines.stopped();
+        com.jambonbeurre78.mdg.lights.LightChannels.clear();
+    }
+
+    @Mod.EventHandler
     public void init(FMLInitializationEvent e) {
         net.minecraftforge.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, new GuiHandler());
+        net.minecraftforge.fml.common.registry.GameRegistry.registerWorldGenerator(com.jambonbeurre78.mdg.worldgen.SiteGen.INSTANCE, 100);
         if (net.minecraftforge.fml.common.Loader.isModLoaded("theoneprobe"))
             net.minecraftforge.fml.common.event.FMLInterModComms.sendFunctionMessage("theoneprobe", "getTheOneProbe", "com.jambonbeurre78.mdg.compat.TopCompat");
         proxy.init(e);
