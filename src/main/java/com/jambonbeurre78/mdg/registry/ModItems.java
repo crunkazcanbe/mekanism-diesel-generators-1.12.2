@@ -37,6 +37,7 @@ public final class ModItems {
         ALL.add(ENGINE_OIL = simple("engine_oil", 16));
         ALL.add(PRESS_CAKE = simple("press_cake", 64));
         ALL.add(EAR_DEFENDERS = new com.jambonbeurre78.mdg.item.EarDefendersItem());
+        ALL.add(new com.jambonbeurre78.mdg.item.GuideItem());
         ALL.add(new com.jambonbeurre78.mdg.machines.BlockPortableGenset.ItemPortable(ModBlocks.PORTABLE_GENSET));
         for (com.jambonbeurre78.mdg.machines.BlockFuelMachine b : ModBlocks.FUEL_MACHINES) ALL.add(new com.jambonbeurre78.mdg.machines.BlockFuelMachine.ItemFuelMachine(b));
         for (net.minecraft.block.Block b : ModBlocks.WITH_ITEMS) ALL.add(new ItemBlock(b).setRegistryName(b.getRegistryName()));
